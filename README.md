@@ -2,13 +2,47 @@
 
 UPCPocket Android 和 iOS 共用的 Kotlin Multiplatform 业务核心。
 
-## 空闲教室候选
+## 0.1.0 使用与分发
+
+两个模块共用版本 `0.1.0`，坐标为 `io.github.dlam12138.upcpocket:classroom:0.1.0` 和 `io.github.dlam12138.upcpocket:schedule:0.1.0`。下面的 `<maven-commit>` 使用对应版本发布记录里的 Maven 工件提交。该地址允许匿名访问，并按提交固定工件内容。 [0.1.0 发布记录](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.1.0)
+
+```kotlin
+exclusiveContent {
+    forRepository {
+        maven { url = uri("https://raw.githubusercontent.com/dlam12138/UPCPocketCore/<maven-commit>/maven") }
+    }
+    filter { includeGroup("io.github.dlam12138.upcpocket") }
+}
+```
+
+在需要的 Android 模块或 iOS KMP 宿主的 `commonMain.dependencies` 中添加：
+
+```kotlin
+implementation("io.github.dlam12138.upcpocket:classroom:0.1.0")
+implementation("io.github.dlam12138.upcpocket:schedule:0.1.0")
+```
+
+该仓同时包含两个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。分发时保留 POM、源码和 `license.txt`；App 或框架随包附上完整 [LICENSE](LICENSE)。依赖解析还需要 Maven Central。模块职责、错误映射和来源见下方说明。
+
+### 来源、复现与回退
+
+在干净源码 commit 上使用 JDK 21、Xcode 和可用的 iOS arm64 模拟器，运行 `bash scripts/package-maven.sh /absolute/new/distribution`。脚本在同一次 wrapper 调用运行两模块 JVM 和模拟器测试并发布到同一 `maven/`，检查十个 publication、许可附件并生成 `SHA256SUMS`。在分发目录运行 `shasum -a 256 -c SHA256SUMS` 可校验。CI 在 PR、main、tag 和手动触发时生成同样的分发树；当本地存在与 `VERSION` 对应且指向实际源码 SHA 的 tag 时，`SOURCE.txt` 的 tag 状态为 `verified`；其他构建为 `not-verified`。tag 触发的 CI 必须使用该匹配 tag，否则失败。未验证的产物不应冒充正式 tag 发布。
+
+正式发布时应将源码 tag `v0.1.0` 指向通过验证的源码 commit，将分发树发布到 `maven` 分支，并在 release 中记录源码 SHA、tag、Maven 内容 commit 和校验清单。分发树中的 `SOURCE.txt` 记录源码 SHA、tag 和校验状态；Maven 内容 commit 在提交分发树后产生，须在 release 中记录。CI 不写远端。消费方回退时恢复此前固定的 Maven commit 与版本，或恢复各端原适配器并移除依赖；若另一模块仍使用 Core，保留仓库配置。重跑对应协议测试。
+
+### 首轮执行清单
+
+- 在干净 commit 上运行 CI，确认 `v0.1.0` tag 构建的来源和全部校验通过。
+- 协调者核对分发树、发布到 Maven 分支并记录内容 commit，在 release 关联源码与清单。
+- 两端固定该内容 commit，用合成数据联合验证两个模块，核对 App 或框架归档中的许可。校园服务与真机安装按各 App 的验收流程执行。
+
+## 空闲教室协议
 
 `classroom` 提取空闲教室的表单字段及成功响应 `d` 的解析。HTTP、包络、日期、缓存、过滤和 UI 留在调用方。`all` 是目录，`js` 是所选各节均空闲的交集。调用方先验证和规范化日期，iOS 还须 trim 楼名并拒绝控制字符。表单编码由调用方负责。格式错误抛出不含原响应的 `ClassroomProtocolException`。
 
 实现基于 MIT 许可的 [UPCPocket Android 空闲教室协议](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/classroom/src/main/kotlin/com/upcpocket/app/data/classroom/FreeClassroomRepository.kt)，固定基线 commit `b588cd8db28bd799d8041fc588c51d67224e3a19`；完整原许可证和版权声明见 [LICENSE](LICENSE)。iOS 兼容语义依据其现有契约推导。`ANDROID` 保留全局码匹配和文本原值，`IOS` 校验码所属楼并规范化文本。
 
-### 构建和本地候选发布
+### 历史 PoC：空闲教室候选（仅对应旧提交 250cd154d0165076be02ee3c08c72a2e3e111205）
 
 使用 JDK 17 或更新版本、Kotlin 2.3.10 和 Gradle wrapper 8.13：
 
@@ -42,7 +76,7 @@ implementation("io.github.dlam12138.upcpocket:classroom:0.1.0-local.1")
 
 撤回接入时恢复原协议适配器并移除 `classroom` 依赖。若其他 Core 模块还使用该候选仓，保留 settings 中的仓库声明，否则可一并移除。然后重新运行各端协议测试。本仓不发布远端。
 
-## 课表节次候选
+## 课表节次协议
 
 `com.upcpocket.core.schedule.TimetablePeriods.consecutiveRanges` 接受单条课程 `lessArr` 解析后的 `List<Int>`。合法输入至少有一项，每项在 `1..14` 内。函数将节次去重、升序排列并合并相邻值，返回 `List<IntRange>`，区间两端均包含。比如 `[6, 3, 2, 2]` 得到 `[2..3, 6..6]`。空列表或任一节次越界时返回 `null`。调用方仍可使用原列表的顺序和重复值。
 
@@ -50,7 +84,7 @@ Android 在 `TimetableProtocol.parseWeek` 中将无效数组及非整数映射�
 
 Core 实现依据 Android 的 MIT 源码和双端契约编写。iOS 源码用于核对行为。Core 随工件附带完整 MIT 许可及 `Copyright (c) 2026 3beuml` 声明。测试使用合成数据。 [Android 节次分组](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt#L564-L575) · [Android 许可](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/LICENSE) · [Android 合成夹具出处](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/test/resources/NOTICE.md) · [iOS 对照实现](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/d4a31bb07f6a351b6e71bd76226b7bb395911df7/shared/src/commonMain/kotlin/com/upcpocket/shared/timetable/TimetableProtocol.kt#L81-L108) · [完整许可](LICENSE)
 
-### 构建和发布课表候选
+### 历史 PoC：课表候选（仅对应旧提交 aa598af3a2cf0aeea440216352435f6dc8e46dcc）
 
 坐标为 `io.github.dlam12138.upcpocket:schedule:0.1.0-local.1`。Core 使用 Kotlin `2.3.10`、Gradle Wrapper `8.13` 和 JVM target `17`。公共 API 只使用 Kotlin 标准库。候选仓含根元数据、JVM JAR 和 `iosArm64`、`iosSimulatorArm64`、`iosX64` KLIB，以及 POM、源码和完整的 `license.txt` 附件。JAR 内也包含 `META-INF/LICENSE`。归档或分发 KLIB 时保留对应的 POM、源码和完整 `license.txt`。分发 App 或框架时随包附上完整 MIT 许可及版权声明。
 
@@ -64,7 +98,7 @@ sh ./gradlew :schedule:publishAllPublicationsToLocalCandidateRepository \
     "-PcoreMavenDir=$core_repo"
 ```
 
-### 双端接入和撤回
+### 历史 PoC 双端接入和撤回（旧提交）
 
 在 Android `b588cd8db28bd799d8041fc588c51d67224e3a19` 与 iOS `d4a31bb07f6a351b6e71bd76226b7bb395911df7` 各建一个干净的独立 worktree，再选择一种接入方式。
 
@@ -97,7 +131,7 @@ sh ./gradlew --no-daemon --max-workers=1 \
 
 撤回本轮隔离适配时运行 `git apply --reverse --check "$patch"`，随后执行 `git apply --reverse "$patch"` 恢复原函数、依赖声明和候选仓配置。用相同的课表测试筛选器重跑测试，省略 `coreMavenDir`。若在其他 worktree 手动接入，恢复原节次分组和调用、移除 `schedule` 依赖，并在无其他 Core 依赖时移除候选仓声明。空闲教室候选可从 `feat/classroom-core-poc` 的 `250cd154d0165076be02ee3c08c72a2e3e111205` 复现，坐标为 `io.github.dlam12138.upcpocket:classroom:0.1.0-local.1`。
 
-### 实测覆盖
+### 历史 PoC 实测覆盖（旧提交）
 
 2026-12-04 发布自 Core `aa598af3a2cf0aeea440216352435f6dc8e46dcc`。本机记录在 `build/schedule-validation.p9LumlGr`，含 `maven/`、双端补丁、`maven-sha256.txt` 和测试日志。Windows 使用 Lody 附件中的 Maven 根与 JVM 工件副本，JAR SHA-256 已与 Mac 候选核对。已检查两份补丁均可反向应用。
 

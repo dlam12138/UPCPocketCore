@@ -7,9 +7,6 @@ plugins {
     `maven-publish`
 }
 
-group = "io.github.dlam12138.upcpocket"
-version = "0.1.0-local.1"
-
 kotlin {
     jvm {
         compilerOptions {
