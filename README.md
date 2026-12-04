@@ -54,7 +54,7 @@ sh ./gradlew :classroom:publishAllPublicationsToLocalCandidateRepository -PcoreM
 
 省略 `coreMavenDir` 时发布到根目录 `build/local-candidate`。坐标为 `io.github.dlam12138.upcpocket:classroom:0.1.0-local.1`，含 JVM 和 iOS KMP 元数据及目标变体。POM 声明 MIT 许可，发布的 JAR 和 sources JAR 包含 `META-INF/LICENSE`；每个 Maven publication 还附带完整的 `license.txt` 工件，KLIB 随同 POM、源码和该许可证分发；消费者归档工件时须保留此 notice。使用空的候选仓可避免读取同坐标旧产物。
 
-### 消费与撤回
+### 历史 PoC 的消费与撤回（旧提交）
 
 在 Android 和 iOS 两个消费者各自的 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中加入以下内容，路径指向同一个本机候选仓。内容过滤只允许该 group 从此仓解析：
 
@@ -75,7 +75,7 @@ implementation("io.github.dlam12138.upcpocket:classroom:0.1.0-local.1")
 
 在 iOS KMP 宿主 `shared/build.gradle.kts` 的 `commonMain.dependencies` 中加入相同的 `implementation`。JSON 类型通过 API 依赖暴露。适配器分别选择 `ANDROID` 或 `IOS`，并保持原有网络和包络处理：Android 的 `e` 非零或不可解析沿用原 `IOException` 分支；iOS 的 `schoolData(authenticated = false)` 对缺失或非法 `e` 映射 `PROTOCOL`、非零 `e` 映射 `UPSTREAM`。Core 的格式异常应映射为各端原格式错误。
 
-撤回接入时恢复原协议适配器并移除 `classroom` 依赖。若其他 Core 模块还使用该候选仓，保留 settings 中的仓库声明，否则可一并移除。然后重新运行各端协议测试。本仓不发布远端。
+撤回接入时恢复原协议适配器并移除 `classroom` 依赖。若其他 Core 模块还使用该候选仓，保留 settings 中的仓库声明，否则可一并移除。然后重新运行各端协议测试。正式版本的 Maven 地址见[版本与分发](#版本与分发)。
 
 ## 课表节次协议
 
