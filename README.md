@@ -30,7 +30,7 @@ implementation("io.github.dlam12138.upcpocket:schedule:0.4.0")
 implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 ```
 
-分发树包含三个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。归档工件时保留 POM、源码和 `license.txt`。App 或框架随包附上完整许可。依赖解析还需要 Maven Central。 [MIT 许可](LICENSE)
+已发布的 0.1.0～0.4.0 工件继续按其原 MIT 许可分发，使用对应版本固定的 Maven 工件提交。当前源码的开发版坐标为 `io.github.dlam12138.upcpocket:<模块名>:0.4.1-dev.1`，尚非上述历史发布工件。本仓库当前源码采用 [AGPL-3.0-only](LICENSE)，并保留 [Android 上游 MIT 许可及版权声明](UPCPocket-Android-MIT.txt)。当前发布配置为每个 publication 附带 `license.txt` 和 `upstream-mit-license.txt`，JVM JAR 与 sources JAR 也包含两份许可；归档或分发 KLIB 时保留对应 POM、源码和两份许可附件。依赖解析还需要 Maven Central。
 
 ### 来源、复现与回退
 
@@ -50,7 +50,7 @@ implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 
 `FloorPlanRoomNumbers.matchOffsets` 接收端侧已完成兼容规范化、大写及空白处理的字符串，按 ASCII 边界识别 A/B 加三位 ASCII 数字，返回按序保留重复项的 UTF-16 起始偏移，每项长度为四个 UTF-16 单元。Swift 用原有的 `NSRange` 到 `Range` 转换来截取房号。排序、结果选择、路线和 UI 均留在各端。
 
-纯规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 房号源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/floorplan/src/main/kotlin/com/upcpocket/app/floorplan/FloorPlanSearch.kt) · [MIT 许可](LICENSE) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
+纯规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 房号源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/floorplan/src/main/kotlin/com/upcpocket/app/floorplan/FloorPlanSearch.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
 
 ## 通讯录与公开指引（0.4.0）
 
@@ -58,13 +58,13 @@ implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 
 `SportsVenueGuides` 提供五个固定场馆指引字符串，`CampusPublicLinks` 提供二十个固定公开网页地址，均为 `const val String`。各 App 负责打开网页、登录和交互。使用三个模块时将 Maven 仓库固定到 0.4.0 发布记录中的同一工件提交。
 
-实现依据 Android MIT 源码及其中记录的公开指引，iOS 用于核对现有契约。 [Android 通讯录搜索](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [Android 场馆指引](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/app/src/main/java/com/upcpocket/app/ui/official/GymReservationHandoff.kt) · [MIT 许可](LICENSE)
+实现依据 Android MIT 源码及其中记录的公开指引，iOS 用于核对现有契约。 [Android 通讯录搜索](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [Android 场馆指引](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/app/src/main/java/com/upcpocket/app/ui/official/GymReservationHandoff.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt)
 
 ## 空闲教室协议
 
 `classroom` 提取空闲教室的表单字段及成功响应 `d` 的解析。HTTP、包络、日期、缓存、过滤和 UI 留在调用方。`all` 是目录，`js` 是所选各节均空闲的交集。调用方先验证和规范化日期，iOS 还须 trim 楼名并拒绝控制字符。表单编码由调用方负责。格式错误抛出不含原响应的 `ClassroomProtocolException`。
 
-实现基于 MIT 许可的 [UPCPocket Android 空闲教室协议](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/classroom/src/main/kotlin/com/upcpocket/app/data/classroom/FreeClassroomRepository.kt)，固定基线 commit `b588cd8db28bd799d8041fc588c51d67224e3a19`；完整原许可证和版权声明见 [LICENSE](LICENSE)。iOS 兼容语义依据其现有契约推导。`ANDROID` 保留全局码匹配和文本原值，`IOS` 校验码所属楼并规范化文本。
+实现基于 MIT 许可的 [UPCPocket Android 空闲教室协议](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/classroom/src/main/kotlin/com/upcpocket/app/data/classroom/FreeClassroomRepository.kt)，固定基线 commit `b588cd8db28bd799d8041fc588c51d67224e3a19`；完整原许可证和版权声明见 [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt)。iOS 兼容语义依据其现有契约推导。`ANDROID` 保留全局码匹配和文本原值，`IOS` 校验码所属楼并规范化文本。
 
 ### 历史 PoC：空闲教室候选（仅对应旧提交 250cd154d0165076be02ee3c08c72a2e3e111205）
 
@@ -106,7 +106,7 @@ implementation("io.github.dlam12138.upcpocket:classroom:0.1.0-local.1")
 
 Android 在 `TimetableProtocol.parseWeek` 中将无效数组及非整数映射到 `WEEK_PARSE_LESS_ARR`，将越界节次映射到 `WEEK_PARSE_PERIOD_RANGE`。区间长度之和和首段起节用于原有的重复、节次键和冗余字段诊断。iOS 在 `TimetableProtocol.readMeeting` 将无效节次映射到 `PocketError.PROTOCOL`，段起节用于生成现有课程 ID。两端各自保存 `sourcePeriods` 并构造课程模型。日期解析、教学周标签分词、校方 HTTP/CAS、缓存、存储和 UI 归属各 App。例如带空格的 `1 - 5周` 由 iOS 接受，Android 依本端规则判为无效。
 
-Core 实现依据 Android 的 MIT 源码和双端契约编写。iOS 源码用于核对行为。Core 随工件附带完整 MIT 许可及 `Copyright (c) 2026 3beuml` 声明。测试使用合成数据。 [Android 节次分组](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt#L564-L575) · [Android 许可](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/LICENSE) · [Android 合成夹具出处](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/test/resources/NOTICE.md) · [iOS 对照实现](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/d4a31bb07f6a351b6e71bd76226b7bb395911df7/shared/src/commonMain/kotlin/com/upcpocket/shared/timetable/TimetableProtocol.kt#L81-L108) · [完整许可](LICENSE)
+Core 实现依据 Android 的 MIT 源码和双端契约编写。iOS 源码用于核对行为。Core 随工件附带项目 AGPL 许可及上游 MIT 许可和 `Copyright (c) 2026 3beuml` 声明。测试使用合成数据。 [Android 节次分组](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt#L564-L575) · [Android 许可](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/LICENSE) · [Android 合成夹具出处](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/test/resources/NOTICE.md) · [iOS 对照实现](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/d4a31bb07f6a351b6e71bd76226b7bb395911df7/shared/src/commonMain/kotlin/com/upcpocket/shared/timetable/TimetableProtocol.kt#L81-L108) · [上游 MIT 许可](UPCPocket-Android-MIT.txt)
 
 ### 0.2.0 日期、教学周与作息契约
 
@@ -114,11 +114,11 @@ Core 实现依据 Android 的 MIT 源码和双端契约编写。iOS 源码用于
 
 `TimetableTeachingWeeks.expand` 接收宿主分词并移除单个末尾“周”后的词元，接受 ASCII 一至两位数字及 `-`、`~`、`—`、`－` 闭区间。它裁剪到 `1..totalWeeks`、去重排序；坏词、倒序或空词元列表返回 null，合法但全部越界返回空列表。两端保留各自空白分词和错误优先级。`TimetableBellTimes.timeForPeriod` 返回官方 1–12 节起止分钟，13、14 节无值；宿主保留实际课程时间优先和显示规则。
 
-这些规则依据 MIT 许可的 [Android TimetableProtocol.kt](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt) 与 [TimetableSchedule.kt](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableSchedule.kt) 编写，作息原始来源为学校 [作息时间通知](https://news.upc.edu.cn/info/1446/98819.htm)。iOS 仅用于对照。完整版权和许可见 [LICENSE](LICENSE)；测试使用合成数据。
+这些规则依据 MIT 许可的 [Android TimetableProtocol.kt](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt) 与 [TimetableSchedule.kt](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableSchedule.kt) 编写，作息原始来源为学校 [作息时间通知](https://news.upc.edu.cn/info/1446/98819.htm)。iOS 仅用于对照。上游版权和许可见 [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt)；测试使用合成数据。
 
 ### 历史 PoC：课表候选（仅对应旧提交 aa598af3a2cf0aeea440216352435f6dc8e46dcc）
 
-坐标为 `io.github.dlam12138.upcpocket:schedule:0.1.0-local.1`。Core 使用 Kotlin `2.3.10`、Gradle Wrapper `8.13` 和 JVM target `17`。公共 API 只使用 Kotlin 标准库。候选仓含根元数据、JVM JAR 和 `iosArm64`、`iosSimulatorArm64`、`iosX64` KLIB，以及 POM、源码和完整的 `license.txt` 附件。JAR 内也包含 `META-INF/LICENSE`。归档或分发 KLIB 时保留对应的 POM、源码和完整 `license.txt`。分发 App 或框架时随包附上完整 MIT 许可及版权声明。
+坐标为 `io.github.dlam12138.upcpocket:schedule:0.1.0-local.1`。Core 使用 Kotlin `2.3.10`、Gradle Wrapper `8.13` 和 JVM target `17`。公共 API 只使用 Kotlin 标准库。该历史候选仓含根元数据、JVM JAR 和 `iosArm64`、`iosSimulatorArm64`、`iosX64` KLIB，以及 POM、源码和当时的 MIT `license.txt` 附件。JAR 内也包含当时的 `META-INF/LICENSE`。当前源码的许可和附件见[版本与分发](#版本与分发)。
 
 在 Core 根目录使用一个新的候选仓路径。运行 iOS 模拟器任务需要装有 Xcode 和模拟器运行时的 Mac。
 

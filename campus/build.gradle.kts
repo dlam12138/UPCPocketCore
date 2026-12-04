@@ -24,7 +24,7 @@ kotlin {
 }
 
 tasks.withType<Jar>().configureEach {
-    from(rootProject.file("LICENSE")) {
+    from(rootProject.files("LICENSE", "UPCPocket-Android-MIT.txt")) {
         into("META-INF")
     }
 }
@@ -35,11 +35,15 @@ publishing {
             classifier = "license"
             extension = "txt"
         }
+        artifact(rootProject.file("UPCPocket-Android-MIT.txt")) {
+            classifier = "upstream-mit-license"
+            extension = "txt"
+        }
         pom {
             licenses {
                 license {
-                    name.set("MIT License")
-                    url.set("https://opensource.org/license/mit")
+                    name.set("GNU Affero General Public License v3.0 only")
+                    url.set("https://www.gnu.org/licenses/agpl-3.0.html")
                     distribution.set("repo")
                 }
             }

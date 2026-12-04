@@ -10,6 +10,7 @@ from zipfile import ZipFile
 root = Path(sys.argv[1]).resolve()
 version = Path("VERSION").read_text(encoding="utf-8").strip()
 license_bytes = Path("LICENSE").read_bytes()
+upstream_license_bytes = Path("UPCPocket-Android-MIT.txt").read_bytes()
 group = "io.github.dlam12138.upcpocket"
 repo = root / "maven" / Path(*group.split("."))
 ns = {"p": "http://maven.apache.org/POM/4.0.0"}
@@ -25,8 +26,8 @@ for module in modules:
             return path
         pom = ET.parse(artifact(".pom")).getroot()
         expected = {"groupId": group, "artifactId": name, "version": version,
-                    "licenses/license/name": "MIT License",
-                    "licenses/license/url": "https://opensource.org/license/mit"}
+                    "licenses/license/name": "GNU Affero General Public License v3.0 only",
+                    "licenses/license/url": "https://www.gnu.org/licenses/agpl-3.0.html"}
         for field, value in expected.items():
             query = "/".join("p:" + part for part in field.split("/"))
             if pom.findtext(query, namespaces=ns) != value:
@@ -34,6 +35,8 @@ for module in modules:
         artifact(".module")
         if artifact("-license.txt").read_bytes() != license_bytes:
             raise SystemExit(f"Incorrect license: {prefix}")
+        if artifact("-upstream-mit-license.txt").read_bytes() != upstream_license_bytes:
+            raise SystemExit(f"Incorrect upstream license: {prefix}")
         jars = [artifact("-sources.jar")]
         if suffix in ("", "-jvm"):
             jars.append(artifact(".jar"))
@@ -43,6 +46,8 @@ for module in modules:
             with ZipFile(jar) as archive:
                 if "META-INF/LICENSE" not in archive.namelist() or archive.read("META-INF/LICENSE") != license_bytes:
                     raise SystemExit(f"Incorrect JAR license: {jar}")
+                if "META-INF/UPCPocket-Android-MIT.txt" not in archive.namelist() or archive.read("META-INF/UPCPocket-Android-MIT.txt") != upstream_license_bytes:
+                    raise SystemExit(f"Incorrect JAR upstream license: {jar}")
 # Gradle variant components refer to the root module, not the variant coordinate.
 for base in modules:
     names = [base] + [f"{base}-{target}" for target in ("jvm", "iosarm64", "iossimulatorarm64", "iosx64")]

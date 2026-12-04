@@ -4,7 +4,7 @@ data class TimetableBellTime(val startMinute: Int, val endMinute: Int)
 
 object TimetableBellTimes {
     // Android MIT TimetableSchedule.kt; official notice: https://news.upc.edu.cn/info/1446/98819.htm
-    // Copyright (c) 2026 3beuml. See LICENSE.
+    // Copyright (c) 2026 3beuml. See UPCPocket-Android-MIT.txt.
     private val official = listOf(
         TimetableBellTime(480, 525), TimetableBellTime(530, 575),
         TimetableBellTime(595, 640), TimetableBellTime(645, 690),
