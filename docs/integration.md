@@ -6,16 +6,19 @@ Android 和 iOS 从同一个公开 Maven 工件提交消费 `classroom` 与 `sch
 
 - [x] Core 源码进入 `main`，源码 tag `v0.1.0` 指向 `507d4fb554a79339f914eb67a845c8d0cf33ccea`。源码 PR、main 与 tag CI 均通过。 [Core #1](https://github.com/dlam12138/UPCPocketCore/pull/1) · [Tag CI](https://github.com/dlam12138/UPCPocketCore/actions/runs/47277317685)
 - [x] 工件提交为 `f0c9aa0fd1df68d46c868228c4a35612b50fea9c`。匿名重取校验了 341 项摘要和两个模块的 Gradle 元数据引用。JVM JAR、Native KLIB、源码及完整 MIT 声明随版本保留。 [工件树](https://github.com/dlam12138/UPCPocketCore/tree/f0c9aa0fd1df68d46c868228c4a35612b50fea9c) · [Core 0.1.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.1.0)
-- [ ] Android 真实 `:feature:classroom` 与 `:feature:timetable` 接入及 APK 许可核验。主线状态与检查见 PR。 [Android #56](https://github.com/dlam12138/UPCPocket/pull/56)
-- [ ] iOS `:shared` 同时消费两个模块，并联入 `UPCPocketKit.xcframework`。主线由三个必需检查和独立 GitHub 审批保护。 [iOS #10](https://github.com/UPC-Open-Dev/UPCPocket-iOS/pull/10)
+- [x] Android `main` 合入 `cae5b7b61021c9b517aa4095bec681a7e055effb`。Windows 联合验收通过空闲教室 14 项、课表 30 项及 Debug APK。宿主选中同版 `classroom-jvm` 和 `schedule-jvm`，JSON 为 `1.7.3`。回退树等于首轮接入前的 `b588cd8`，原课表及空闲教室 41 项通过。PR CI 通过模块边界、单测、Lint、Debug APK 和包内许可核验。 [Android #56](https://github.com/dlam12138/UPCPocket/pull/56) · [PR CI](https://github.com/dlam12138/UPCPocket/actions/runs/47277740708)
+- [ ] iOS `main` 待独立 GitHub 审批，PR 已启用满足审批后的自动合并。PR 提交 `b43c2315ba8b5e46c4f7a661d0cd68c8c1c3d90e`。Mac 上同一 `:shared` 消费两个模块，JVM 和 iOS arm64 模拟器各通过 11 项。三项 PR 检查全绿，包含完整 XCFramework、无签名 IPA、许可核验及 58 项 iPad Swift 测试。 [iOS #10](https://github.com/UPC-Open-Dev/UPCPocket-iOS/pull/10) · [PR CI](https://github.com/UPC-Open-Dev/UPCPocket-iOS/actions/runs/47277742742)
 
 两种空闲教室适配的共同合成样例在 `ClassroomProtocolTest`。将已存在房间码写入另一座已存在的教学楼的 `js` 条目时，Android 按目录全局房间码匹配，iOS 返回协议错误。宿主各自的合成回归验证了到真实解析入口的映射。
 
 ## 0.2.0 课表日期、教学周和作息
 
-- [ ] Core 日期词法及教学周日期对齐、课程周次展开和官方 1–12 节准确时刻。覆盖 JVM 与 iOS arm64 模拟器。
-- [ ] Android 和 iOS 分别保留日期类型、错误映射与分词规则。两端节次都使用相同作息表，Android 继续优先用有效的 `course_time`。第 13、14 节的作息时刻继续返回空。
-- [ ] 双端从同一次发布锁定两个 Maven 模块，核对运行时选中的变体、合成回归和 App 构建。需要回锁 `0.1.0` 时一起恢复适配器、版本及工件提交，随后重跑同组检查。
+- [x] Core `main` 的 `v0.2.0` 指向 `04db029dc57b73948a2066bff4c0cc86c14edca7`。新增日期词法及教学周日期对齐、课程周次展开和已确认的 1–12 节作息。JVM 与 iOS arm64 模拟器各通过 15 项。 [Core #2](https://github.com/dlam12138/UPCPocketCore/pull/2) · [Tag CI](https://github.com/dlam12138/UPCPocketCore/actions/runs/47279383877)
+- [x] 工件提交为 `6abfb207d68ce19bd27aa05b3cd620ac5d62795d`。匿名重取校验了 341 项摘要及 Gradle 元数据引用，并确认 `0.1.0` 的固定工件地址仍可读取。 [工件树](https://github.com/dlam12138/UPCPocketCore/tree/6abfb207d68ce19bd27aa05b3cd620ac5d62795d) · [Core 0.2.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.2.0)
+- [ ] Android PR 头提交 `2f29e5ffef13ef039619d61a1a23b7a4a44134cc` 锁定两个 `0.2.0` 模块。Windows 定向测试通过 56 项，包括 Unicode 十进制日期和周标签，回锁后课表测试通过 38 项。最终提交修正 APK 随附 NOTICE 的版本，并在 CI 中与依赖锁定值核对。 [Android #57](https://github.com/dlam12138/UPCPocket/pull/57) · [当前 PR CI](https://github.com/dlam12138/UPCPocket/actions/runs/47281281165)
+- [ ] iOS 提交 `2cacbb0ba55bdc58d8a19d1ea326e0d594425d02` 同步固定两个模块，保留 Swift 返回类型和 iOS 的周范围空白规则。Mac 上 JVM 和 iOS arm64 模拟器各通过 11 项，完整 XCFramework、Swift 作息测试和框架许可验证通过。回锁后的树与 `0.1.0` 适配树相等，两个目标各 11 项再次通过。草稿 PR 依赖 #10 合入。 [iOS #11](https://github.com/UPC-Open-Dev/UPCPocket-iOS/pull/11) · [PR CI](https://github.com/UPC-Open-Dev/UPCPocket-iOS/actions/runs/47279747321)
+
+回锁 `0.1.0` 时一起恢复 0.1.0 的适配器、两个模块的版本及工件提交，然后重跑对应协议测试。作息时刻仍只覆盖第 1–12 节，第 13、14 节返回空。
 
 ## 双端生产入口盘点
 
