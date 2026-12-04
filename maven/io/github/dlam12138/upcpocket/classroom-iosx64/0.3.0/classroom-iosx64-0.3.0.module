@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../classroom/0.3.0/classroom-0.3.0.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "classroom",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-iosX64Main-0.3.0.klib",
+          "url": "classroom-iosx64-0.3.0.klib",
+          "size": 21655,
+          "sha512": "e2c9e5d413c1eca5588030317b5faf147652a8d1f5a32af2f510d84351413325d423fa6d1b7fc86db4e1a963a867a9bae2489c9f0b7aa797aca71e805259e2d0",
+          "sha256": "792deab4127692bde07b53e91f4734fd06a80192550b931d4207273552b4b5c7",
+          "sha1": "72bad0f38a29f09f69a0acafb8f3070e4444743d",
+          "md5": "1c4bc27f75ac1ad637c7886bcc8f9544"
+        }
+      ]
+    },
+    {
+      "name": "iosX64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "classroom-iosx64-0.3.0-sources.jar",
+          "url": "classroom-iosx64-0.3.0-sources.jar",
+          "size": 3616,
+          "sha512": "f4232f30cdc62183033afba716f997880c03919d30f2864c6e94664ed84aae3cd30a9fa2b7aae7c7b7b585e589fb51a1ad7e993a13e7f7de386302df144ce057",
+          "sha256": "dbe2f344331cb751a44c1190c386474fae2fa3fba3114d2979b17af1fdc87b14",
+          "sha1": "281661bf1c0e14f67e0de00ed7b9357042a3ae59",
+          "md5": "443e0bd7bf96c8a15c895e32b5c908ab"
+        }
+      ]
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-iosx64-0.3.0-metadata.jar",
+          "url": "classroom-iosx64-0.3.0-metadata.jar",
+          "size": 996,
+          "sha512": "e311805a2ce78d2d022f56622adea3ccbef0ac55a62a44617fc930660fb34a5ac4f4cff543afdeea2f1168a5117521908368827b4bd905bf22e82a9c5de797df",
+          "sha256": "f99dcab0182dd6b137bef0987ed226d35c6850a21ea0a785ae96bb2f1ff9e0b1",
+          "sha1": "e545966a27bba89466e4ddb8ca821ec6167c2013",
+          "md5": "b297bf410f63f1084414bb7a565f3584"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "campus",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "campus-metadata-0.3.0.jar",
+          "url": "campus-0.3.0.jar",
+          "size": 4055,
+          "sha512": "f0c9149ed3f48ddda5c149b8baad0a51c69b95002ff6e305e7b46e2fdab79916e6b8c929ce7af18791934d12e4e235e665f8deb0d4ef3a5ba21b53cb5f949ac7",
+          "sha256": "71f3b9185d69980da916eb0a3c80be9aeca092569058a47fc21c2cadea1ecefb",
+          "sha1": "7785d6a7300a7cc2dfea66da8a549ca26357d018",
+          "md5": "b5609fdd85e60c41c6d1cae0fa6bd876"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "campus-kotlin-0.3.0-sources.jar",
+          "url": "campus-0.3.0-sources.jar",
+          "size": 2923,
+          "sha512": "3d4671bd1c987a1c977d69f131a6e2aee525a42c0125fdccb5f369ee12262f59d77c6a5ff66a62d9f174a4b689d9988d49feaaf3adb8e377033a38bf276d8fd0",
+          "sha256": "2d794cc34c9d72772ed165f86422c3435b4098d67c201589f326b8b9a736179b",
+          "sha1": "776fea8c1e982f1d6b905efdfeb371d1fa5dc066",
+          "md5": "af7b71a55ee6cdc0aee54843af6a566b"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iosarm64/0.3.0/campus-iosarm64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iosarm64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iosarm64/0.3.0/campus-iosarm64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iosarm64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iosarm64/0.3.0/campus-iosarm64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iosarm64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iossimulatorarm64/0.3.0/campus-iossimulatorarm64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iossimulatorarm64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iossimulatorarm64/0.3.0/campus-iossimulatorarm64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iossimulatorarm64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iossimulatorarm64/0.3.0/campus-iossimulatorarm64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iossimulatorarm64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iosx64/0.3.0/campus-iosx64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iosx64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosX64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iosx64/0.3.0/campus-iosx64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iosx64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../campus-iosx64/0.3.0/campus-iosx64-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-iosx64",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../campus-jvm/0.3.0/campus-jvm-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-jvm",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../campus-jvm/0.3.0/campus-jvm-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-jvm",
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../campus-jvm/0.3.0/campus-jvm-0.3.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "campus-jvm",
+        "version": "0.3.0"
+      }
+    }
+  ]
+}

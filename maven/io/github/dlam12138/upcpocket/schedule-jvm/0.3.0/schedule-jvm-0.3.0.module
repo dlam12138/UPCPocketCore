@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../schedule/0.3.0/schedule-0.3.0.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "schedule",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-jvm-0.3.0.jar",
+          "url": "schedule-jvm-0.3.0.jar",
+          "size": 11882,
+          "sha512": "1f67bc3cd9ee0f17a2df96e372fcb42ffa82935ac44b4387a436a09f43e4bcbc06edcd75979483886dba0f51baa7a6a19534ab985bd87f9af7314b3dc52a78f0",
+          "sha256": "02849c6b6e756a0f634b009f0fffe8fbc715c8ed6dc26dcb393c108cb1a96498",
+          "sha1": "088187bc36e832b9579283661d40aa73185ad0b0",
+          "md5": "51d81a7f66cd931831dcdb63155f6ecc"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-jvm-0.3.0.jar",
+          "url": "schedule-jvm-0.3.0.jar",
+          "size": 11882,
+          "sha512": "1f67bc3cd9ee0f17a2df96e372fcb42ffa82935ac44b4387a436a09f43e4bcbc06edcd75979483886dba0f51baa7a6a19534ab985bd87f9af7314b3dc52a78f0",
+          "sha256": "02849c6b6e756a0f634b009f0fffe8fbc715c8ed6dc26dcb393c108cb1a96498",
+          "sha1": "088187bc36e832b9579283661d40aa73185ad0b0",
+          "md5": "51d81a7f66cd931831dcdb63155f6ecc"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "schedule-jvm-0.3.0-sources.jar",
+          "url": "schedule-jvm-0.3.0-sources.jar",
+          "size": 3965,
+          "sha512": "ab936a0af8137dc85e11a1a7672965a5e7f96fcfb4301c2adbae05cc3b05359cc08956b5227a60d40f290a501073dbef3f1d2fc142d569c609e38c43f1b31f67",
+          "sha256": "beed0ce0062fd6cdbe4fb56c2c4e5affb848c0a319f9dfe8f01d1976ef61ad65",
+          "sha1": "972d70635afbb94752b93c3f3302a729ef5bd095",
+          "md5": "ba19319cb6d72fded6ed04a6cb7bb993"
+        }
+      ]
+    }
+  ]
+}

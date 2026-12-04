@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../campus/0.3.0/campus-0.3.0.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "campus",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "campus-jvm-0.3.0.jar",
+          "url": "campus-jvm-0.3.0.jar",
+          "size": 6103,
+          "sha512": "8bf9bd63815a77e5f584e5c7a3f884d984b7b91c21927101f37d4e89a58a4c09ce12d89552121fc6f2bdde4c71a8cec7f4c90c4f0e280801a8a407516fc9d0ff",
+          "sha256": "eac8f083d0c9fbf2cf27c96bb7a7c1cbb261ac194938ffe1933bf79c421ad48c",
+          "sha1": "5565210362131dbad1dc5e32365921e81d4bfeea",
+          "md5": "86b1385d695e00ae6d3fde9a415dd691"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "campus-jvm-0.3.0.jar",
+          "url": "campus-jvm-0.3.0.jar",
+          "size": 6103,
+          "sha512": "8bf9bd63815a77e5f584e5c7a3f884d984b7b91c21927101f37d4e89a58a4c09ce12d89552121fc6f2bdde4c71a8cec7f4c90c4f0e280801a8a407516fc9d0ff",
+          "sha256": "eac8f083d0c9fbf2cf27c96bb7a7c1cbb261ac194938ffe1933bf79c421ad48c",
+          "sha1": "5565210362131dbad1dc5e32365921e81d4bfeea",
+          "md5": "86b1385d695e00ae6d3fde9a415dd691"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "campus-jvm-0.3.0-sources.jar",
+          "url": "campus-jvm-0.3.0-sources.jar",
+          "size": 2923,
+          "sha512": "3d4671bd1c987a1c977d69f131a6e2aee525a42c0125fdccb5f369ee12262f59d77c6a5ff66a62d9f174a4b689d9988d49feaaf3adb8e377033a38bf276d8fd0",
+          "sha256": "2d794cc34c9d72772ed165f86422c3435b4098d67c201589f326b8b9a736179b",
+          "sha1": "776fea8c1e982f1d6b905efdfeb371d1fa5dc066",
+          "md5": "af7b71a55ee6cdc0aee54843af6a566b"
+        }
+      ]
+    }
+  ]
+}
