@@ -6,6 +6,7 @@ UPCPocket Android 和 iOS 共用的 Kotlin Multiplatform 业务核心。
 
 | 版本 | 内容 |
 | --- | --- |
+| [0.4.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.4.0) | 通讯录跨字段匹配与固定公开指引 |
 | [0.3.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.3.0) | 校园地点搜索键、距离及楼层房号匹配 |
 | [0.2.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.2.0) | 课表日期、教学周及作息查询 |
 | [0.1.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.1.0) | 空闲教室与课表节次分组 |
@@ -24,18 +25,20 @@ exclusiveContent {
 在需要的 Android 模块或 iOS KMP 宿主的 `commonMain.dependencies` 中添加：
 
 ```kotlin
-implementation("io.github.dlam12138.upcpocket:classroom:0.3.0")
-implementation("io.github.dlam12138.upcpocket:schedule:0.3.0")
-implementation("io.github.dlam12138.upcpocket:campus:0.3.0")
+implementation("io.github.dlam12138.upcpocket:classroom:0.4.0")
+implementation("io.github.dlam12138.upcpocket:schedule:0.4.0")
+implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 ```
 
-0.3.0 的分发树包含三个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。归档工件时保留 POM、源码和 `license.txt`。App 或框架随包附上完整许可。依赖解析还需要 Maven Central。 [MIT 许可](LICENSE)
+分发树包含三个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。归档工件时保留 POM、源码和 `license.txt`。App 或框架随包附上完整许可。依赖解析还需要 Maven Central。 [MIT 许可](LICENSE)
 
 ### 来源、复现与回退
 
 在干净源码 commit 上使用 JDK 21、Python 3.9+、Xcode 和可用的 iOS arm64 模拟器，运行 `bash scripts/package-maven.sh /absolute/new/distribution`。脚本在同一次 wrapper 调用运行三个模块 JVM 和模拟器测试，并发布到同一 `maven/`。脚本检查十五个 publication 的元数据、引用文件和许可附件，生成 `SHA256SUMS`。在分发目录运行 `shasum -a 256 -c SHA256SUMS` 可校验。CI 在 PR、main、tag 和手动触发时生成分发树。本地存在与 `VERSION` 对应且指向实际源码 SHA 的 tag 时，`SOURCE.txt` 的 tag 状态为 `verified`。tag 触发的 CI 检查 tag 与源码是否匹配。
 
 正式发布时，将与 `VERSION` 对应的源码 tag 指向通过验证的源码 commit，把分发树发布到 `maven` 分支，再在 release 中记录源码 SHA、tag、Maven 工件提交和校验清单。分发树中的 `SOURCE.txt` 记录源码 SHA、tag 和校验状态。CI 以只读权限运行。
+
+从 0.4.0 回退到 0.3.0 时，同时恢复三个模块的 0.3.0 版本与对应 Maven 工件提交，并恢复调用 0.4.0 新增 API 前的端侧实现，重跑相关测试。
 
 从 0.3.0 回退到 0.2.0 时，恢复两个旧模块的 0.2.0 版本及对应 Maven 工件提交，并恢复使用 campus API 之前的端侧适配器、移除 campus 依赖，再重跑相关测试。历史 0.1.0 和 0.2.0 tag 各自保留当时的源码与发布脚本，可按各自版本复现。
 
@@ -47,7 +50,15 @@ implementation("io.github.dlam12138.upcpocket:campus:0.3.0")
 
 `FloorPlanRoomNumbers.matchOffsets` 接收端侧已完成兼容规范化、大写及空白处理的字符串，按 ASCII 边界识别 A/B 加三位 ASCII 数字，返回按序保留重复项的 UTF-16 起始偏移，每项长度为四个 UTF-16 单元。Swift 用原有的 `NSRange` 到 `Range` 转换来截取房号。排序、结果选择、路线和 UI 均留在各端。
 
-纯规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名，Core 工件仅包含算法。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 房号源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/floorplan/src/main/kotlin/com/upcpocket/app/floorplan/FloorPlanSearch.kt) · [MIT 许可](LICENSE) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
+纯规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 房号源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/floorplan/src/main/kotlin/com/upcpocket/app/floorplan/FloorPlanSearch.kt) · [MIT 许可](LICENSE) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
+
+## 通讯录与公开指引（0.4.0）
+
+`com.upcpocket.core.campus.DirectorySearch.allTermsMatch(terms, fields)` 对已由调用方处理的词与字段做大小写敏感的字面子串比较。每个词须完整命中至少一个字段，空词列表返回 true。规范化、校区过滤、排序及空查询行为由各端处理。
+
+`SportsVenueGuides` 提供五个固定场馆指引字符串，`CampusPublicLinks` 提供二十个固定公开网页地址，均为 `const val String`。各 App 负责打开网页、登录和交互。使用三个模块时将 Maven 仓库固定到 0.4.0 发布记录中的同一工件提交。
+
+实现依据 Android MIT 源码及其中记录的公开指引，iOS 用于核对现有契约。 [Android 通讯录搜索](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [Android 场馆指引](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/app/src/main/java/com/upcpocket/app/ui/official/GymReservationHandoff.kt) · [MIT 许可](LICENSE)
 
 ## 空闲教室协议
 
