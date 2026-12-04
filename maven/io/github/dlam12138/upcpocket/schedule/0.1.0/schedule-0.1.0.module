@@ -1,0 +1,269 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "schedule",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-metadata-0.1.0.jar",
+          "url": "schedule-0.1.0.jar",
+          "size": 3134,
+          "sha512": "ee970e7f67554e4fb900b869a87e8e0cfe4a1c573862e5c98798ffc7aa9da2acf435835aa456b3d3f3aaaeb84d8339661f93cd66097c2968580bc28457217467",
+          "sha256": "fb3ff4ddbc401b936faffc0152430684770d14281100c615721eba7a3aa1e5e8",
+          "sha1": "a3f1042b37ffc8dcbe85f37d5a1a5234b23ad834",
+          "md5": "0d86abbecc94041b9232450c3fa5f753"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "schedule-kotlin-0.1.0-sources.jar",
+          "url": "schedule-0.1.0-sources.jar",
+          "size": 2113,
+          "sha512": "ecefa798c0a5f347b1b3b1a23e7c31ea80779fe90121e33fa610e8871138528fc5bd5cdcda291ffa0ab3b30ec34be2521259d7d49486451b298b8c2c9393c5bd",
+          "sha256": "8b2922434c3b6a7bf82e15702377b083eeac0a7a05ec8d6063b71c2e429e4290",
+          "sha1": "0c38548ba656e1b8bbce786e01a3aa6424b8e7cf",
+          "md5": "5fff4e07df335becc356704ff9a9ce24"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iosarm64/0.1.0/schedule-iosarm64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iosarm64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iosarm64/0.1.0/schedule-iosarm64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iosarm64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iosarm64/0.1.0/schedule-iosarm64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iosarm64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iossimulatorarm64/0.1.0/schedule-iossimulatorarm64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iossimulatorarm64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iossimulatorarm64/0.1.0/schedule-iossimulatorarm64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iossimulatorarm64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iossimulatorarm64/0.1.0/schedule-iossimulatorarm64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iossimulatorarm64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iosx64/0.1.0/schedule-iosx64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iosx64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosX64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iosx64/0.1.0/schedule-iosx64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iosx64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../schedule-iosx64/0.1.0/schedule-iosx64-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-iosx64",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../schedule-jvm/0.1.0/schedule-jvm-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-jvm",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../schedule-jvm/0.1.0/schedule-jvm-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-jvm",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../schedule-jvm/0.1.0/schedule-jvm-0.1.0.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "schedule-jvm",
+        "version": "0.1.0"
+      }
+    }
+  ]
+}

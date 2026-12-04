@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../classroom/0.1.0/classroom-0.1.0.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "classroom",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-iosSimulatorArm64Main-0.1.0.klib",
+          "url": "classroom-iossimulatorarm64-0.1.0.klib",
+          "size": 21739,
+          "sha512": "01c8177bb8a8d871bafdf8e8750f480fb1c29e4c3ba1dbc63ff3b461dec2272fff2f3e3d019f2d06245b39790bc6eb6a496e26e560f0256f5f37862421575246",
+          "sha256": "3f99f3323f3f3e25b6f3b4dcf10ab21af061011cbfb23f6bc30883c528b9085e",
+          "sha1": "5151364ac0c21afd8c655b70e774c2feee771c5c",
+          "md5": "95d52d1ce7b32e81ff6ebd2e3326311f"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "classroom-iossimulatorarm64-0.1.0-sources.jar",
+          "url": "classroom-iossimulatorarm64-0.1.0-sources.jar",
+          "size": 3616,
+          "sha512": "f4232f30cdc62183033afba716f997880c03919d30f2864c6e94664ed84aae3cd30a9fa2b7aae7c7b7b585e589fb51a1ad7e993a13e7f7de386302df144ce057",
+          "sha256": "dbe2f344331cb751a44c1190c386474fae2fa3fba3114d2979b17af1fdc87b14",
+          "sha1": "281661bf1c0e14f67e0de00ed7b9357042a3ae59",
+          "md5": "443e0bd7bf96c8a15c895e32b5c908ab"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-iossimulatorarm64-0.1.0-metadata.jar",
+          "url": "classroom-iossimulatorarm64-0.1.0-metadata.jar",
+          "size": 996,
+          "sha512": "94442f411f3b95068db88df49124377a55354d08176bd3dd654a1e86e7a01401af5a8da0a90fa9623a8c64885e5d13de393f3e198317d40dabc06d948d8ad54d",
+          "sha256": "74266943d9f3c0fe9a93315f94376cd3cd99e1743ee5d5f888255bf6484c5362",
+          "sha1": "ea959bb7b2252a96bf51b4ff7de701601e227296",
+          "md5": "0f65b1196a9b0f7cfce7d1d3643d4d7c"
+        }
+      ]
+    }
+  ]
+}

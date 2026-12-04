@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../schedule/0.1.0/schedule-0.1.0.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "schedule",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-iosSimulatorArm64Main-0.1.0.klib",
+          "url": "schedule-iossimulatorarm64-0.1.0.klib",
+          "size": 5689,
+          "sha512": "2cf7d8e668f3740bd993fbc057b3101f2ed3fc1f27fa3286ff35d3b5641242d7d627620a05c2d29322eb9e9b2b2c631893ebbeee7029c42ff94d0eb440ef7fc9",
+          "sha256": "9d5b940be3d72f249cebbe078b2752845f6a0398e3bf82c705fd42ee8eb1f16e",
+          "sha1": "331abad5236f7885f4a0d7b02c706c4a392ea731",
+          "md5": "eca7757cc87cfecb0bbb7da19337b81d"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "schedule-iossimulatorarm64-0.1.0-sources.jar",
+          "url": "schedule-iossimulatorarm64-0.1.0-sources.jar",
+          "size": 2113,
+          "sha512": "ecefa798c0a5f347b1b3b1a23e7c31ea80779fe90121e33fa610e8871138528fc5bd5cdcda291ffa0ab3b30ec34be2521259d7d49486451b298b8c2c9393c5bd",
+          "sha256": "8b2922434c3b6a7bf82e15702377b083eeac0a7a05ec8d6063b71c2e429e4290",
+          "sha1": "0c38548ba656e1b8bbce786e01a3aa6424b8e7cf",
+          "md5": "5fff4e07df335becc356704ff9a9ce24"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-iossimulatorarm64-0.1.0-metadata.jar",
+          "url": "schedule-iossimulatorarm64-0.1.0-metadata.jar",
+          "size": 996,
+          "sha512": "94442f411f3b95068db88df49124377a55354d08176bd3dd654a1e86e7a01401af5a8da0a90fa9623a8c64885e5d13de393f3e198317d40dabc06d948d8ad54d",
+          "sha256": "74266943d9f3c0fe9a93315f94376cd3cd99e1743ee5d5f888255bf6484c5362",
+          "sha1": "ea959bb7b2252a96bf51b4ff7de701601e227296",
+          "md5": "0f65b1196a9b0f7cfce7d1d3643d4d7c"
+        }
+      ]
+    }
+  ]
+}
