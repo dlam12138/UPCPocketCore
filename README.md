@@ -6,10 +6,11 @@ UPCPocket Android 和 iOS 共用的 Kotlin Multiplatform 业务核心。
 
 | 版本 | 内容 |
 | --- | --- |
+| [0.3.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.3.0) | 校园地点搜索键、距离及楼层房号匹配 |
 | [0.2.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.2.0) | 课表日期、教学周及作息查询 |
 | [0.1.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.1.0) | 空闲教室与课表节次分组 |
 
-两个模块共用同一个版本。下面的 `<maven-commit>` 使用该版本发布记录里的 Maven 工件提交。该地址允许匿名访问，并按提交固定工件内容。
+三个模块共用同一个版本。下面的 `<maven-commit>` 使用该版本发布记录里的 Maven 工件提交。该地址允许匿名访问，并按提交固定工件内容。
 
 ```kotlin
 exclusiveContent {
@@ -23,19 +24,30 @@ exclusiveContent {
 在需要的 Android 模块或 iOS KMP 宿主的 `commonMain.dependencies` 中添加：
 
 ```kotlin
-implementation("io.github.dlam12138.upcpocket:classroom:0.2.0")
-implementation("io.github.dlam12138.upcpocket:schedule:0.2.0")
+implementation("io.github.dlam12138.upcpocket:classroom:0.3.0")
+implementation("io.github.dlam12138.upcpocket:schedule:0.3.0")
+implementation("io.github.dlam12138.upcpocket:campus:0.3.0")
 ```
 
-该仓同时包含两个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。归档工件时保留 POM、源码和 `license.txt`。App 或框架随包附上完整许可。依赖解析还需要 Maven Central。 [MIT 许可](LICENSE)
+0.3.0 的分发树包含三个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。归档工件时保留 POM、源码和 `license.txt`。App 或框架随包附上完整许可。依赖解析还需要 Maven Central。 [MIT 许可](LICENSE)
 
 ### 来源、复现与回退
 
-在干净源码 commit 上使用 JDK 21、Python 3.9+、Xcode 和可用的 iOS arm64 模拟器，运行 `bash scripts/package-maven.sh /absolute/new/distribution`。脚本在同一次 wrapper 调用运行两模块 JVM 和模拟器测试，并发布到同一 `maven/`。脚本检查十个 publication 的元数据、引用文件和许可附件，生成 `SHA256SUMS`。在分发目录运行 `shasum -a 256 -c SHA256SUMS` 可校验。CI 在 PR、main、tag 和手动触发时生成分发树。本地存在与 `VERSION` 对应且指向实际源码 SHA 的 tag 时，`SOURCE.txt` 的 tag 状态为 `verified`。tag 触发的 CI 检查 tag 与源码是否匹配。
+在干净源码 commit 上使用 JDK 21、Python 3.9+、Xcode 和可用的 iOS arm64 模拟器，运行 `bash scripts/package-maven.sh /absolute/new/distribution`。脚本在同一次 wrapper 调用运行三个模块 JVM 和模拟器测试，并发布到同一 `maven/`。脚本检查十五个 publication 的元数据、引用文件和许可附件，生成 `SHA256SUMS`。在分发目录运行 `shasum -a 256 -c SHA256SUMS` 可校验。CI 在 PR、main、tag 和手动触发时生成分发树。本地存在与 `VERSION` 对应且指向实际源码 SHA 的 tag 时，`SOURCE.txt` 的 tag 状态为 `verified`。tag 触发的 CI 检查 tag 与源码是否匹配。
 
 正式发布时，将与 `VERSION` 对应的源码 tag 指向通过验证的源码 commit，把分发树发布到 `maven` 分支，再在 release 中记录源码 SHA、tag、Maven 工件提交和校验清单。分发树中的 `SOURCE.txt` 记录源码 SHA、tag 和校验状态。CI 以只读权限运行。
 
+从 0.3.0 回退到 0.2.0 时，恢复两个旧模块的 0.2.0 版本及对应 Maven 工件提交，并恢复使用 campus API 之前的端侧适配器、移除 campus 依赖，再重跑相关测试。历史 0.1.0 和 0.2.0 tag 各自保留当时的源码与发布脚本，可按各自版本复现。
+
 从 0.2.0 回退到 0.1.0 时，同时恢复 0.1.0 的 Maven 工件提交、两个模块的版本和对应适配器，再重跑协议测试。撤回某一模块时恢复该模块的原适配器并移除依赖。其他模块仍使用 Core 时保留仓库配置。 [双端接入与验收清单](docs/integration.md)
+
+## 校园搜索与距离（0.3.0）
+
+`com.upcpocket.core.campus.CampusPlaceNames.searchKey` 小写化后移除 Kotlin 空白和 `·()（）-`，不做 NFKC。`CampusDistance.meters` 接收调用方按原顺序计算的经纬度差和经度比例，`scaleBeforeHypot` 分别选择先乘每度 111195.0 米再求 hypot，或先求 hypot 再乘 111195.0；角度和比例的计算仍由调用方负责。
+
+`FloorPlanRoomNumbers.matchOffsets` 接收端侧已完成兼容规范化、大写及空白处理的字符串，按 ASCII 边界识别 A/B 加三位 ASCII 数字，返回按序保留重复项的 UTF-16 起始偏移，每项长度为四个 UTF-16 单元。Swift 用原有的 `NSRange` 到 `Range` 转换来截取房号。排序、结果选择、路线和 UI 均留在各端。
+
+纯规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名，Core 工件仅包含算法。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 房号源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/floorplan/src/main/kotlin/com/upcpocket/app/floorplan/FloorPlanSearch.kt) · [MIT 许可](LICENSE) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
 
 ## 空闲教室协议
 

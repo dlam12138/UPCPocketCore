@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check ten publications and write a portable checksum manifest."""
+"""Check fifteen publications and write a portable checksum manifest."""
 import hashlib
 import json
 import sys
@@ -13,7 +13,8 @@ license_bytes = Path("LICENSE").read_bytes()
 group = "io.github.dlam12138.upcpocket"
 repo = root / "maven" / Path(*group.split("."))
 ns = {"p": "http://maven.apache.org/POM/4.0.0"}
-for module in ("classroom", "schedule"):
+modules = ("classroom", "schedule", "campus")
+for module in modules:
     for suffix in ("", "-jvm", "-iosarm64", "-iossimulatorarm64", "-iosx64"):
         name = module + suffix
         prefix = repo / name / version / f"{name}-{version}"
@@ -43,7 +44,7 @@ for module in ("classroom", "schedule"):
                 if "META-INF/LICENSE" not in archive.namelist() or archive.read("META-INF/LICENSE") != license_bytes:
                     raise SystemExit(f"Incorrect JAR license: {jar}")
 # Gradle variant components refer to the root module, not the variant coordinate.
-for base in ("classroom", "schedule"):
+for base in modules:
     names = [base] + [f"{base}-{target}" for target in ("jvm", "iosarm64", "iossimulatorarm64", "iosx64")]
     for name in names:
         metadata = repo / name / version / f"{name}-{version}.module"
@@ -83,4 +84,4 @@ files = sorted(p for p in root.rglob("*") if p.is_file() and p.name != "SHA256SU
 with (root / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as out:
     for path in files:
         out.write(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(root).as_posix()}\n")
-print("Verified 10 publications and wrote SHA256SUMS")
+print("Verified 15 publications and wrote SHA256SUMS")

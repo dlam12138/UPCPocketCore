@@ -18,8 +18,9 @@ if [ "${GITHUB_REF_TYPE:-}" = tag ]; then
   [ "$tag_status" = verified ] || { echo 'Tag does not point to source SHA' >&2; exit 1; }
 fi
 printf 'source_sha=%s\nsource_tag=%s\nsource_tag_status=%s\n' "$sha" "$tag" "$tag_status" > "$dest/SOURCE.txt"
-sh ./gradlew :classroom:jvmTest :schedule:jvmTest \
-  :classroom:iosSimulatorArm64Test :schedule:iosSimulatorArm64Test \
+sh ./gradlew :classroom:jvmTest :schedule:jvmTest :campus:jvmTest \
+  :classroom:iosSimulatorArm64Test :schedule:iosSimulatorArm64Test :campus:iosSimulatorArm64Test \
   :classroom:publishAllPublicationsToLocalCandidateRepository \
-  :schedule:publishAllPublicationsToLocalCandidateRepository "-PcoreMavenDir=$dest/maven" --no-daemon
+  :schedule:publishAllPublicationsToLocalCandidateRepository \
+  :campus:publishAllPublicationsToLocalCandidateRepository "-PcoreMavenDir=$dest/maven" --no-daemon
 python3 scripts/verify-maven.py "$dest"
