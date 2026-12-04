@@ -2,9 +2,14 @@
 
 UPCPocket Android 和 iOS 共用的 Kotlin Multiplatform 业务核心。
 
-## 0.1.0 使用与分发
+## 版本与分发
 
-两个模块共用版本 `0.1.0`，坐标为 `io.github.dlam12138.upcpocket:classroom:0.1.0` 和 `io.github.dlam12138.upcpocket:schedule:0.1.0`。下面的 `<maven-commit>` 使用对应版本发布记录里的 Maven 工件提交。该地址允许匿名访问，并按提交固定工件内容。 [0.1.0 发布记录](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.1.0)
+| 版本 | 内容 |
+| --- | --- |
+| [0.2.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.2.0) | 课表日期、教学周及作息查询 |
+| [0.1.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.1.0) | 空闲教室与课表节次分组 |
+
+两个模块共用同一个版本。下面的 `<maven-commit>` 使用该版本发布记录里的 Maven 工件提交。该地址允许匿名访问，并按提交固定工件内容。
 
 ```kotlin
 exclusiveContent {
@@ -18,23 +23,19 @@ exclusiveContent {
 在需要的 Android 模块或 iOS KMP 宿主的 `commonMain.dependencies` 中添加：
 
 ```kotlin
-implementation("io.github.dlam12138.upcpocket:classroom:0.1.0")
-implementation("io.github.dlam12138.upcpocket:schedule:0.1.0")
+implementation("io.github.dlam12138.upcpocket:classroom:0.2.0")
+implementation("io.github.dlam12138.upcpocket:schedule:0.2.0")
 ```
 
-该仓同时包含两个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。分发时保留 POM、源码和 `license.txt`；App 或框架随包附上完整 [LICENSE](LICENSE)。依赖解析还需要 Maven Central。模块职责、错误映射和来源见下方说明。
+该仓同时包含两个模块的根元数据、JVM 和三个 iOS 变体、源码及完整 MIT 许可附件。归档工件时保留 POM、源码和 `license.txt`。App 或框架随包附上完整许可。依赖解析还需要 Maven Central。 [MIT 许可](LICENSE)
 
 ### 来源、复现与回退
 
-在干净源码 commit 上使用 JDK 21、Xcode 和可用的 iOS arm64 模拟器，运行 `bash scripts/package-maven.sh /absolute/new/distribution`。脚本在同一次 wrapper 调用运行两模块 JVM 和模拟器测试并发布到同一 `maven/`，检查十个 publication、许可附件并生成 `SHA256SUMS`。在分发目录运行 `shasum -a 256 -c SHA256SUMS` 可校验。CI 在 PR、main、tag 和手动触发时生成同样的分发树；当本地存在与 `VERSION` 对应且指向实际源码 SHA 的 tag 时，`SOURCE.txt` 的 tag 状态为 `verified`；其他构建为 `not-verified`。tag 触发的 CI 必须使用该匹配 tag，否则失败。未验证的产物不应冒充正式 tag 发布。
+在干净源码 commit 上使用 JDK 21、Python 3.9+、Xcode 和可用的 iOS arm64 模拟器，运行 `bash scripts/package-maven.sh /absolute/new/distribution`。脚本在同一次 wrapper 调用运行两模块 JVM 和模拟器测试，并发布到同一 `maven/`。脚本检查十个 publication 的元数据、引用文件和许可附件，生成 `SHA256SUMS`。在分发目录运行 `shasum -a 256 -c SHA256SUMS` 可校验。CI 在 PR、main、tag 和手动触发时生成分发树。本地存在与 `VERSION` 对应且指向实际源码 SHA 的 tag 时，`SOURCE.txt` 的 tag 状态为 `verified`。tag 触发的 CI 检查 tag 与源码是否匹配。
 
-正式发布时应将源码 tag `v0.1.0` 指向通过验证的源码 commit，将分发树发布到 `maven` 分支，并在 release 中记录源码 SHA、tag、Maven 内容 commit 和校验清单。分发树中的 `SOURCE.txt` 记录源码 SHA、tag 和校验状态；Maven 内容 commit 在提交分发树后产生，须在 release 中记录。CI 不写远端。消费方回退时恢复此前固定的 Maven commit 与版本，或恢复各端原适配器并移除依赖；若另一模块仍使用 Core，保留仓库配置。重跑对应协议测试。
+正式发布时，将与 `VERSION` 对应的源码 tag 指向通过验证的源码 commit，把分发树发布到 `maven` 分支，再在 release 中记录源码 SHA、tag、Maven 工件提交和校验清单。分发树中的 `SOURCE.txt` 记录源码 SHA、tag 和校验状态。CI 以只读权限运行。
 
-### 首轮执行清单
-
-- 在干净 commit 上运行 CI，确认 `v0.1.0` tag 构建的来源和全部校验通过。
-- 协调者核对分发树、发布到 Maven 分支并记录内容 commit，在 release 关联源码与清单。
-- 两端固定该内容 commit，用合成数据联合验证两个模块，核对 App 或框架归档中的许可。校园服务与真机安装按各 App 的验收流程执行。
+从 0.2.0 回退到 0.1.0 时，同时恢复 0.1.0 的 Maven 工件提交、两个模块的版本和对应适配器，再重跑协议测试。撤回某一模块时恢复该模块的原适配器并移除依赖。其他模块仍使用 Core 时保留仓库配置。 [双端接入与验收清单](docs/integration.md)
 
 ## 空闲教室协议
 
@@ -80,9 +81,17 @@ implementation("io.github.dlam12138.upcpocket:classroom:0.1.0-local.1")
 
 `com.upcpocket.core.schedule.TimetablePeriods.consecutiveRanges` 接受单条课程 `lessArr` 解析后的 `List<Int>`。合法输入至少有一项，每项在 `1..14` 内。函数将节次去重、升序排列并合并相邻值，返回 `List<IntRange>`，区间两端均包含。比如 `[6, 3, 2, 2]` 得到 `[2..3, 6..6]`。空列表或任一节次越界时返回 `null`。调用方仍可使用原列表的顺序和重复值。
 
-Android 在 `TimetableProtocol.parseWeek` 中将无效数组及非整数映射到 `WEEK_PARSE_LESS_ARR`，将越界节次映射到 `WEEK_PARSE_PERIOD_RANGE`。区间长度之和和首段起节用于原有的重复、节次键和冗余字段诊断。iOS 在 `TimetableProtocol.readMeeting` 将无效节次映射到 `PocketError.PROTOCOL`，段起节用于生成现有课程 ID。两端各自保存 `sourcePeriods` 并构造课程模型。日期、教学周标签、校方 HTTP/CAS、缓存、存储和 UI 归属各 App。例如带空格的 `1 - 5周` 由 iOS 接受，Android 依本端规则判为无效。
+Android 在 `TimetableProtocol.parseWeek` 中将无效数组及非整数映射到 `WEEK_PARSE_LESS_ARR`，将越界节次映射到 `WEEK_PARSE_PERIOD_RANGE`。区间长度之和和首段起节用于原有的重复、节次键和冗余字段诊断。iOS 在 `TimetableProtocol.readMeeting` 将无效节次映射到 `PocketError.PROTOCOL`，段起节用于生成现有课程 ID。两端各自保存 `sourcePeriods` 并构造课程模型。日期解析、教学周标签分词、校方 HTTP/CAS、缓存、存储和 UI 归属各 App。例如带空格的 `1 - 5周` 由 iOS 接受，Android 依本端规则判为无效。
 
 Core 实现依据 Android 的 MIT 源码和双端契约编写。iOS 源码用于核对行为。Core 随工件附带完整 MIT 许可及 `Copyright (c) 2026 3beuml` 声明。测试使用合成数据。 [Android 节次分组](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt#L564-L575) · [Android 许可](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/LICENSE) · [Android 合成夹具出处](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/test/resources/NOTICE.md) · [iOS 对照实现](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/d4a31bb07f6a351b6e71bd76226b7bb395911df7/shared/src/commonMain/kotlin/com/upcpocket/shared/timetable/TimetableProtocol.kt#L81-L108) · [完整许可](LICENSE)
+
+### 0.2.0 日期、教学周与作息契约
+
+`TimetableDates.parseDateParts` 只拆分未经隐式 trim 的 ASCII `yyyy-M-d` 形式，不验证日历日期；宿主负责真实日期解析。`isConsecutiveWeek` 检查原顺序恰好七个连续日序；`startsOnTeachingWeek` 按学期首日和正周数判断首日，并安全处理溢出。日序以 1970-01-01 为零，时区和错误映射由宿主处理。
+
+`TimetableTeachingWeeks.expand` 接收宿主分词并移除单个末尾“周”后的词元，接受 ASCII 一至两位数字及 `-`、`~`、`—`、`－` 闭区间。它裁剪到 `1..totalWeeks`、去重排序；坏词、倒序或空词元列表返回 null，合法但全部越界返回空列表。两端保留各自空白分词和错误优先级。`TimetableBellTimes.timeForPeriod` 返回官方 1–12 节起止分钟，13、14 节无值；宿主保留实际课程时间优先和显示规则。
+
+这些规则依据 MIT 许可的 [Android TimetableProtocol.kt](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableProtocol.kt) 与 [TimetableSchedule.kt](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/timetable/src/main/kotlin/com/upcpocket/app/timetable/TimetableSchedule.kt) 编写，作息原始来源为学校 [作息时间通知](https://news.upc.edu.cn/info/1446/98819.htm)。iOS 仅用于对照。完整版权和许可见 [LICENSE](LICENSE)；测试使用合成数据。
 
 ### 历史 PoC：课表候选（仅对应旧提交 aa598af3a2cf0aeea440216352435f6dc8e46dcc）
 

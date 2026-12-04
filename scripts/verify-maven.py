@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check ten publications and write a portable checksum manifest."""
 import hashlib
+import json
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -41,6 +42,43 @@ for module in ("classroom", "schedule"):
             with ZipFile(jar) as archive:
                 if "META-INF/LICENSE" not in archive.namelist() or archive.read("META-INF/LICENSE") != license_bytes:
                     raise SystemExit(f"Incorrect JAR license: {jar}")
+# Gradle variant components refer to the root module, not the variant coordinate.
+for base in ("classroom", "schedule"):
+    names = [base] + [f"{base}-{target}" for target in ("jvm", "iosarm64", "iossimulatorarm64", "iosx64")]
+    for name in names:
+        metadata = repo / name / version / f"{name}-{version}.module"
+        content = json.loads(metadata.read_text(encoding="utf-8"))
+        identity = content["component"]
+        if (identity["group"], identity["module"], identity["version"]) != (group, base, version):
+            raise SystemExit(f"Invalid component: {metadata}")
+        root_metadata = repo / base / version / f"{base}-{version}.module"
+        if name != base and (metadata.parent / identity["url"]).resolve() != root_metadata:
+            raise SystemExit(f"Invalid root reference: {metadata}")
+        publications = set()
+        for variant in content["variants"]:
+            if "available-at" in variant:
+                available = variant["available-at"]
+                target = available["module"]
+                target_path = repo / target / version / f"{target}-{version}.module"
+                if (
+                    (available["group"], available["version"]) != (group, version)
+                    or target not in names[1:]
+                    or (metadata.parent / available["url"]).resolve() != target_path
+                    or not target_path.is_file()
+                ):
+                    raise SystemExit(f"Invalid variant reference: {metadata}")
+                publications.add(target)
+            for spec in variant.get("files", []):
+                path = (metadata.parent / spec["url"]).resolve()
+                if (
+                    not path.is_relative_to(repo)
+                    or not path.is_file()
+                    or path.stat().st_size != spec["size"]
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != spec["sha256"]
+                ):
+                    raise SystemExit(f"Invalid metadata file: {path}")
+        if name == base and publications != set(names[1:]):
+            raise SystemExit(f"Incomplete variants: {metadata}")
 files = sorted(p for p in root.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
 with (root / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as out:
     for path in files:
