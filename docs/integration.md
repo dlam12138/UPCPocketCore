@@ -2,9 +2,9 @@
 
 Android 和 iOS 按批次从同一个公开 Maven 工件提交消费 Core。每批记录源码 tag、工件提交和校验清单。各 App 保有 HTTP/CAS、登录会话、缓存、存储、平台类型与 UI。
 
-本清单记录已发布版本。0.1.0 至 0.4.0 工件按各自标签的 MIT 许可分发。Core 主线后续改用 AGPL-3.0-only，开发坐标为 `0.4.1-dev.1`，附带项目许可和 Android 上游 MIT 声明。两端本轮消费的是固定提交上的 0.4.0。 [0.4.0 标签许可](https://github.com/dlam12138/UPCPocketCore/blob/v0.4.0/LICENSE) · [Core 主线许可变更](https://github.com/dlam12138/UPCPocketCore/commit/c4123ad25ce6a78dde308bf9a40f77dece16b2e2)
+下文的双端集成记录对应 0.1.0 至 0.4.0，各版工件按其标签中的 MIT 许可分发。0.4.1 采用 AGPL-3.0-only，附带项目许可和 Android 上游 MIT 声明。 [0.4.0 标签许可](https://github.com/dlam12138/UPCPocketCore/blob/v0.4.0/LICENSE) · [Core 主线许可变更](https://github.com/dlam12138/UPCPocketCore/commit/c4123ad25ce6a78dde308bf9a40f77dece16b2e2)
 
-自 2026-12-08 起，当前开发版的空闲教室协议和卓越楼房号解析仅保留公开接口，调用时抛出异常。已闭源的校内入口常量均为空字符串。地点名、距离、课表和通讯录计算及公开引导仍可使用。 [公开源码范围与许可](../README.md)
+0.4.1 的空闲教室协议和卓越楼房号解析仅保留公开接口，调用时抛出异常。已闭源的校内入口常量均为空字符串。地点名、距离、课表和通讯录计算及公开引导仍可使用。 [0.4.1 接入说明](../README.md#041-接入)
 
 ## 0.1.0 空闲教室与连续节次
 
@@ -52,7 +52,7 @@ App 保留原地图及其 ODbL 数据和归属声明，以及原楼层资源和�
 
 办公通讯录的生产入口是 Android `DirectoryData.SearchIndex.rank` 与 iOS `CampusDirectory.search`。两个调用各自构造原有搜索字段和已处理的词项，Core 判断每个词是否完整命中至少一个字段。Android 保留更优匹配的排名和空查询的浏览入口，iOS 保留所选校区和原资源顺序。
 
-两端的场馆交接从 Core 读取公众号名、两组菜单和两条学校说明网址。0.4.0 的网页常量供两端交接使用，当前开发版仅提供公开门户和通用平台地址。各 App 负责浏览器交接、登录与原生业务。
+两端的场馆交接从 Core 读取公众号名、两组菜单和两条学校说明网址。0.4.0 的网页常量供两端交接使用，0.4.1 仅提供公开门户和通用平台地址。各 App 负责浏览器交接、登录与原生业务。
 
 Android 用离线 Robolectric 调用唐岛湾图书馆的实际打开函数，核对了 `ACTION_VIEW`、原地址和新任务标志。地图署名的编译回调与 Core 常量指向原 OSM 地址。以上检查未点击 Compose 界面或打开网页。Windows 从同步主线后的头提交构建 Debug APK，逐字节核对 App AGPL、ZZUPocket MIT、0.4.0 Core MIT 及 NOTICE。
 
@@ -94,7 +94,7 @@ sh ./gradlew :shared:iosSimulatorArm64Test \
 
 | 领域 | 入口和已核对的共享范围 |
 | --- | --- |
-| 空闲教室与课表 | 0.1.0 和 0.2.0 验证了空闲教室和课表接入。当前开发版提供课表日期、教学周、连续节次及作息工具，并保留空闲教室接口签名。 |
+| 空闲教室与课表 | 0.1.0 和 0.2.0 验证了空闲教室和课表接入。0.4.1 提供课表日期、教学周、连续节次及作息工具，并保留空闲教室接口签名。 |
 | 校园地图与房号 | 0.3.0 涵盖上述三个共同函数。Android `CampusMapController` 提供实时匹配、偏航重算和备选路线，iOS `CampusMapView` 提供单路线预览。各端独立加载地图与楼层资源，处理位置、导航与渲染。 |
 | 办公通讯录 | 0.4.0 覆盖双端多词跨字段命中。分词、校区过滤、结果顺序与离线数据由各 App 保留。 [Android 搜索](https://github.com/dlam12138/UPCPocket/blob/b9ecb09ba2c3065aef8fb6a16c80e04481ad536a/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [iOS 搜索](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/62cd6285db8ccb2611064f0c42781c891efcda11/shared/src/commonMain/kotlin/com/upcpocket/shared/directory/CampusDirectory.kt) |
 | 教师名录 | Android `FacultySearchEngine.rankMatches` 以整串查找、按字段评分并限制结果数。iOS `FacultyDirectory.search` 分词后同时匹配，按资源顺序返回。例如“控制 教授”可在 iOS 跨字段命中，Android 要求整串匹配。 [Android 匹配](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/directory/src/main/kotlin/com/upcpocket/app/directory/FacultyModels.kt) · [iOS 匹配](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/shared/src/commonMain/kotlin/com/upcpocket/shared/directory/FacultyDirectory.kt) |

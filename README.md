@@ -29,6 +29,7 @@ UPCPocket Android 和 iOS 共用的 Kotlin Multiplatform 业务核心。
 
 | 版本 | 内容 |
 | --- | --- |
+| [0.4.1](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.4.1) | AGPL-3.0-only，保留公共工具和引导，闭源接口保留签名 |
 | [0.4.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.4.0) | 通讯录跨字段匹配与固定公开指引 |
 | [0.3.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.3.0) | 校园地点搜索键、距离及楼层房号匹配 |
 | [0.2.0](https://github.com/dlam12138/UPCPocketCore/releases/tag/v0.2.0) | 课表日期、教学周及作息查询 |
@@ -48,16 +49,22 @@ exclusiveContent {
 在需要的 Android 模块或 iOS KMP 宿主的 `commonMain.dependencies` 中添加：
 
 ```kotlin
-implementation("io.github.dlam12138.upcpocket:classroom:0.4.0")
-implementation("io.github.dlam12138.upcpocket:schedule:0.4.0")
-implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
+implementation("io.github.dlam12138.upcpocket:classroom:0.4.1")
+implementation("io.github.dlam12138.upcpocket:schedule:0.4.1")
+implementation("io.github.dlam12138.upcpocket:campus:0.4.1")
 ```
 
-已发布的 0.1.0～0.4.0 工件继续按其原 MIT 许可分发，使用对应版本固定的 Maven 工件提交。当前开发版坐标为 `io.github.dlam12138.upcpocket:<模块名>:0.4.1-dev.1`。
+已发布的 0.1.0～0.4.0 工件继续按其原 MIT 许可分发。使用历史版本时，将坐标 `io.github.dlam12138.upcpocket:<模块名>:<版本>` 与对应发布记录的 Maven 工件提交一起固定，模块以该版本实际发布为准。
 
 当前源码仅保留公共骨架、公开引导和通用计算工具。校内协议表单与解析、卓越楼房号解析和专有内部入口链接已闭源抽离。当前源码采用 `AGPL-3.0-only` 许可并保留 Android 上游 MIT 许可及版权声明。衍生作品须保留原作者署名和原项目链接，并以同一协议公开全部源码。 [项目许可](LICENSE) · [Android 上游 MIT 许可及版权声明](UPCPocket-Android-MIT.txt) · [UPCPocket](https://github.com/dlam12138/UPCPocket) · [UPCPocketCore](https://github.com/dlam12138/UPCPocketCore)
 
 当前发布配置为每个 publication 附带 `license.txt` 和 `upstream-mit-license.txt`，JVM JAR 与 sources JAR 也包含两份许可。归档或分发 KLIB 时保留对应 POM、源码和两份许可附件。依赖解析还需要 Maven Central。
+
+### 0.4.1 接入
+
+将三个模块及 Maven 工件提交一起切换到 0.4.1 并重新编译宿主。课表日期、教学周、作息、节次、地点名、距离、通讯录匹配和场馆指引沿用 0.4.0 的公开行为。学习平台公开入口 `zhidao`、`weizhen`、`yuketang` 和 `ketangpai` 保持原值。
+
+空闲教室协议和卓越楼房号解析调用会抛出异常，宿主应关闭相应功能入口。11 项闭源链接常量为空字符串，宿主应跳过空值。Kotlin 会将 `const val` 内联到宿主编译结果中，因此需要重新构建依赖 Core 的模块。
 
 ### 来源、复现与回退
 
@@ -75,7 +82,7 @@ implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 
 `com.upcpocket.core.campus.CampusPlaceNames.searchKey` 小写化后移除 Kotlin 空白和 `·()（）-`，不做 NFKC。`CampusDistance.meters` 接收调用方按原顺序计算的经纬度差和经度比例，`scaleBeforeHypot` 分别选择先乘每度 111195.0 米再求 hypot，或先求 hypot 再乘 111195.0；角度和比例的计算仍由调用方负责。
 
-`FloorPlanRoomNumbers.matchOffsets` 保留公开签名。当前开发版调用时抛出 `UnsupportedOperationException`，提示古镇口卓越楼房号解析已闭源。
+`FloorPlanRoomNumbers.matchOffsets` 保留公开签名。0.4.1 调用时抛出 `UnsupportedOperationException`，提示古镇口卓越楼房号解析已闭源。
 
 地点名和距离规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
 
@@ -83,13 +90,13 @@ implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 
 `com.upcpocket.core.campus.DirectorySearch.allTermsMatch(terms, fields)` 对已由调用方处理的词与字段做大小写敏感的字面子串比较。每个词须完整命中至少一个字段，空词列表返回 true。规范化、校区过滤、排序及空查询行为由各端处理。
 
-`SportsVenueGuides` 提供五个固定场馆指引字符串。`CampusPublicLinks` 保留全部 `const val String` 常量，当前开发版保留九个公开门户和通用平台地址，已闭源的十一项入口常量均为空字符串。各 App 负责打开网页、登录和交互。使用三个模块时将 Maven 仓库固定到对应版本的同一工件提交。
+`SportsVenueGuides` 提供五个固定场馆指引字符串。`CampusPublicLinks` 保留全部 `const val String` 常量，0.4.1 保留九个公开门户和通用平台地址，已闭源的十一项入口常量均为空字符串。各 App 负责打开网页、登录和交互。使用三个模块时将 Maven 仓库固定到对应版本的同一工件提交。
 
 实现依据 Android MIT 源码及其中记录的公开指引，iOS 用于核对现有契约。 [Android 通讯录搜索](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [Android 场馆指引](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/app/src/main/java/com/upcpocket/app/ui/official/GymReservationHandoff.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt)
 
 ## 空闲教室协议
 
-`classroom` 保留空闲教室公开数据类型和方法签名。当前开发版调用 `ClassroomProtocol.formFields` 或 `ClassroomProtocol.parseData` 时抛出 `ClassroomProtocolException`，提示校内协议实现已闭源。
+`classroom` 保留空闲教室公开数据类型和方法签名。0.4.1 调用 `ClassroomProtocol.formFields` 或 `ClassroomProtocol.parseData` 时抛出 `ClassroomProtocolException`，提示校内协议实现已闭源。
 
 ### 历史 PoC：空闲教室候选（仅对应旧提交 250cd154d0165076be02ee3c08c72a2e3e111205）
 
