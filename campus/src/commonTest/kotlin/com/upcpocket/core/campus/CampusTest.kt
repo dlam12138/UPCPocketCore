@@ -3,6 +3,7 @@ package com.upcpocket.core.campus
 import kotlin.math.hypot
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class CampusTest {
     @Test fun searchKeysRemoveOnlySpecifiedCharacters() {
@@ -19,11 +20,10 @@ class CampusTest {
         assertEquals(0.0, CampusDistance.meters(0.0, 0.0, scale, true))
     }
 
-    @Test fun roomOffsetsUseAsciiBoundariesAndUtf16Units() {
-        assertEquals(listOf(0, 5, 10), FloorPlanRoomNumbers.matchOffsets("A123/B456/A123"))
-        assertEquals(emptyList(), FloorPlanRoomNumbers.matchOffsets("XA123 A1234 1B456 A12 a123"))
-        assertEquals(listOf(2, 8), FloorPlanRoomNumbers.matchOffsets("😀A123/中B456"))
-        assertEquals(listOf(1), FloorPlanRoomNumbers.matchOffsets("中A123́"))
-        assertEquals(emptyList(), FloorPlanRoomNumbers.matchOffsets("A12"))
+    @Test fun roomOffsetsFailClosed() {
+        val exception = assertFailsWith<UnsupportedOperationException> {
+            FloorPlanRoomNumbers.matchOffsets("A123")
+        }
+        assertEquals("古镇口卓越楼房号解析实现已按安全要求闭源，公开仓库仅保留接口骨架", exception.message)
     }
 }

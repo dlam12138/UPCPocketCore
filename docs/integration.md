@@ -4,6 +4,8 @@ Android 和 iOS 按批次从同一个公开 Maven 工件提交消费 Core。每�
 
 本清单记录已发布版本。0.1.0 至 0.4.0 工件按各自标签的 MIT 许可分发。Core 主线后续改用 AGPL-3.0-only，开发坐标为 `0.4.1-dev.1`，附带项目许可和 Android 上游 MIT 声明。两端本轮消费的是固定提交上的 0.4.0。 [0.4.0 标签许可](https://github.com/dlam12138/UPCPocketCore/blob/v0.4.0/LICENSE) · [Core 主线许可变更](https://github.com/dlam12138/UPCPocketCore/commit/c4123ad25ce6a78dde308bf9a40f77dece16b2e2)
 
+自 2026-12-08 起，当前开发版的空闲教室协议和卓越楼房号解析仅保留公开接口，调用时抛出异常。已闭源的校内入口常量均为空字符串。地点名、距离、课表和通讯录计算及公开引导仍可使用。 [公开源码范围与许可](../README.md)
+
 ## 0.1.0 空闲教室与连续节次
 
 - [x] Core 源码进入 `main`，源码 tag `v0.1.0` 指向 `507d4fb554a79339f914eb67a845c8d0cf33ccea`。源码 PR、main 与 tag CI 均通过。 [Core #1](https://github.com/dlam12138/UPCPocketCore/pull/1) · [Main CI](https://github.com/dlam12138/UPCPocketCore/actions/runs/47277310153) · [Tag CI](https://github.com/dlam12138/UPCPocketCore/actions/runs/47277317685)
@@ -11,7 +13,7 @@ Android 和 iOS 按批次从同一个公开 Maven 工件提交消费 Core。每�
 - [x] Android `main` 合入 `cae5b7b61021c9b517aa4095bec681a7e055effb`。Windows 联合验收通过空闲教室 14 项、课表 30 项及 Debug APK。宿主选中同版 `classroom-jvm` 和 `schedule-jvm`，JSON 为 `1.7.3`。回退树等于首轮接入前的 `b588cd8`，原课表及空闲教室 41 项通过。PR CI 通过模块边界、单测、Lint、Debug APK 和包内许可核验。 [Android #56](https://github.com/dlam12138/UPCPocket/pull/56) · [PR CI](https://github.com/dlam12138/UPCPocket/actions/runs/47277740708)
 - [x] iOS `main` 合入 `b5e2091db4f9bfa2c10cea976e0ed24dabc48f1e`。PR 提交 `b43c2315ba8b5e46c4f7a661d0cd68c8c1c3d90e` 通过三项必需检查后，按授权使用规则集的管理员 PR 合并权限。PR 与主线 CI 均通过，覆盖完整 XCFramework、无签名 IPA、许可核验及 58 项 iPad Swift 测试。Mac 上同一 `:shared` 消费两个模块，JVM 和 iOS arm64 模拟器各通过 11 项。 [iOS #10](https://github.com/UPC-Open-Dev/UPCPocket-iOS/pull/10) · [PR CI](https://github.com/UPC-Open-Dev/UPCPocket-iOS/actions/runs/47277742742) · [Main CI](https://github.com/UPC-Open-Dev/UPCPocket-iOS/actions/runs/47283084747) · [主线规则](https://github.com/UPC-Open-Dev/UPCPocket-iOS/rules/28571994)
 
-Core 的 `ClassroomProtocolTest.modesAndIntersection` 用同一合成响应验证两种模式。将 A 楼的房间码写入 B 楼的 `js` 条目时，Android 按目录全局房间码匹配，iOS 返回协议错误。Android 的 `FreeClassroomCrossBuildingTest` 和 iOS 的 `FreeClassroomRepositoryTest` 也覆盖了该用例的宿主入口。
+0.1.0 在 Core 和两端宿主中使用合成数据验证了各自的空闲教室兼容行为。
 
 ## 0.2.0 课表日期、教学周和作息
 
@@ -37,7 +39,7 @@ Core 的 `ClassroomProtocolTest.modesAndIntersection` 用同一合成响应验�
 | --- | --- | --- | --- |
 | 地点名搜索键 | `CampusMapData.search` 经 `normalizePlaceName` | `CampusMapView` 经 `CampusMap.search` | Android 的排名与课表地点 NFKC，iOS 的有坐标筛选和原资源顺序 |
 | 平面距离 | `GeoPoint.distanceTo` | `CampusMap.routePlaces` 经 `distance` | 角度计算、导航阈值和路线选择留在宿主。Core 按选定的乘法次序保留两端原有的浮点结果。 |
-| 打印房号 | `FloorPlanCatalog.search` 和索引构建经 `FloorPlanSearch.printedRoomNumbers` | Swift `FloorPlanCatalog` 的查询与索引经 `FloorPlanRoomNumberBridge` | 两端各自做 Unicode 规范化、去重、未知房号和歧义处理。Core 识别带 ASCII 边界的 A/B 与三位数字，并返回 UTF-16 偏移。 |
+| 打印房号 | `FloorPlanCatalog` 的查询与索引 | Swift `FloorPlanCatalog` 的查询与索引 | 0.3.0 验证了两端的房号解析接入。 |
 
 App 保留原地图及其 ODbL 数据和归属声明，以及原楼层资源和来源。已检查新 `campus` 的 13 个 JAR/KLIB 归档，均未包含地图或楼层资源。回锁时恢复两个旧版依赖、固定工件提交及地图和房号的原适配器。 [Android 导航 ADR](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/docs/adr/007-offline-campus-navigation.md) · [iOS 资源来源](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/iosApp/Sources/CampusMapResources/CampusMap-Provenance.txt) · [OSM 数据许可](https://www.openstreetmap.org/copyright)
 
@@ -50,7 +52,7 @@ App 保留原地图及其 ODbL 数据和归属声明，以及原楼层资源和�
 
 办公通讯录的生产入口是 Android `DirectoryData.SearchIndex.rank` 与 iOS `CampusDirectory.search`。两个调用各自构造原有搜索字段和已处理的词项，Core 判断每个词是否完整命中至少一个字段。Android 保留更优匹配的排名和空查询的浏览入口，iOS 保留所选校区和原资源顺序。
 
-两端的场馆交接从 Core 读取公众号名、两组菜单和两条学校说明网址。另有 20 条固定公开地址用于服务目录、学习平台、电费、图书馆座位网页与 OSM 署名链接。Android 的 `OfficialWebCatalog`、`LearningPlatformCatalog`、电量与馆区网页按钮和 iOS 的 `ServiceDirectory`、`SportsVenue`、`LibraryBranch`、`CampusMapView` 保留原入口和系统交接。校方请求、登录与原生业务由既有 App 路径处理。
+两端的场馆交接从 Core 读取公众号名、两组菜单和两条学校说明网址。0.4.0 的网页常量供两端交接使用，当前开发版仅提供公开门户和通用平台地址。各 App 负责浏览器交接、登录与原生业务。
 
 Android 用离线 Robolectric 调用唐岛湾图书馆的实际打开函数，核对了 `ACTION_VIEW`、原地址和新任务标志。地图署名的编译回调与 Core 常量指向原 OSM 地址。以上检查未点击 Compose 界面或打开网页。Windows 从同步主线后的头提交构建 Debug APK，逐字节核对 App AGPL、ZZUPocket MIT、0.4.0 Core MIT 及 NOTICE。
 
@@ -92,18 +94,18 @@ sh ./gradlew :shared:iosSimulatorArm64Test \
 
 | 领域 | 入口和已核对的共享范围 |
 | --- | --- |
-| 空闲教室与课表 | 0.1.0 和 0.2.0 已覆盖公开教室表单及成功包络、课表日期、教学周、连续节次及作息。当前周选择、缓存和协议错误映射按宿主原约定。 |
+| 空闲教室与课表 | 0.1.0 和 0.2.0 验证了空闲教室和课表接入。当前开发版提供课表日期、教学周、连续节次及作息工具，并保留空闲教室接口签名。 |
 | 校园地图与房号 | 0.3.0 涵盖上述三个共同函数。Android `CampusMapController` 提供实时匹配、偏航重算和备选路线，iOS `CampusMapView` 提供单路线预览。各端独立加载地图与楼层资源，处理位置、导航与渲染。 |
 | 办公通讯录 | 0.4.0 覆盖双端多词跨字段命中。分词、校区过滤、结果顺序与离线数据由各 App 保留。 [Android 搜索](https://github.com/dlam12138/UPCPocket/blob/b9ecb09ba2c3065aef8fb6a16c80e04481ad536a/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [iOS 搜索](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/62cd6285db8ccb2611064f0c42781c891efcda11/shared/src/commonMain/kotlin/com/upcpocket/shared/directory/CampusDirectory.kt) |
 | 教师名录 | Android `FacultySearchEngine.rankMatches` 以整串查找、按字段评分并限制结果数。iOS `FacultyDirectory.search` 分词后同时匹配，按资源顺序返回。例如“控制 教授”可在 iOS 跨字段命中，Android 要求整串匹配。 [Android 匹配](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/directory/src/main/kotlin/com/upcpocket/app/directory/FacultyModels.kt) · [iOS 匹配](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/shared/src/commonMain/kotlin/com/upcpocket/shared/directory/FacultyDirectory.kt) |
 | 场馆、学习平台及公开网页 | 0.4.0 覆盖上述两端共同使用的公开指引。App 各自启动系统浏览器、复制公众号名和交接微信。 [Android 场馆交接](https://github.com/dlam12138/UPCPocket/blob/b9ecb09ba2c3065aef8fb6a16c80e04481ad536a/app/src/main/java/com/upcpocket/app/ui/official/GymReservationHandoff.kt) · [iOS 场馆交接](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/62cd6285db8ccb2611064f0c42781c891efcda11/iosApp/Sources/SportsVenueView.swift) |
-| 宿舍电量 | Android `TangdaowanElectricityClient` 读取校方表单和房间读数。iOS `PowerView` 交接校方网页，`PowerRepository` 保存手工数据并按金额、单价估算。对端缺少相应的原生读数或定点估算消费者。 [Android 查询](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/power/src/main/kotlin/com/upcpocket/app/data/power/TangdaowanElectricityClient.kt) · [iOS 记录与估算](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/shared/src/commonMain/kotlin/com/upcpocket/shared/power/PowerRepository.kt) |
-| 教务与考试 | Android `JwxtService` 查询强智教务、考试和个人执行计划，校验结果归属。iOS 生产入口交接教务网页，缺少相应原生读取与解析入口。 [Android 教务](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/jwxt/src/main/kotlin/com/upcpocket/app/jwxt/JwxtService.kt) · [iOS 功能对照](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/docs/android-reference.md) |
-| 成绩 | Android `GradesService` 同步学期成绩并提供绑定账号的本机快照。iOS `ServiceDirectory` 交接学校成绩网页，`UpcPocket` 缺少原生成绩与统计入口。 [Android 成绩](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/grades/src/main/kotlin/com/upcpocket/app/grades/GradesService.kt) · [iOS 仓库装配](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/shared/src/commonMain/kotlin/com/upcpocket/shared/UpcPocket.kt) |
+| 宿舍电量 | Android 提供房间读数。iOS 支持手工记录并按金额和单价估算。 [iOS 记录与估算](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/shared/src/commonMain/kotlin/com/upcpocket/shared/power/PowerRepository.kt) |
+| 教务与考试 | Android 原生查询考试和个人执行计划并校验结果归属。历史 iOS 版本通过网页交接。 |
+| 成绩 | Android 同步学期成绩并提供绑定账号的本机快照。历史 iOS 版本通过网页交接。 |
 | 培养方案 | Android `CurriculumRepository` 读取 v2 离线分片，个人学分进度消费本机成绩快照。iOS 公开浏览仍在独立 PR，个人进度缺原生成绩输入。培养方案资料随 Core 再分发的授权待核实。 [Android 方案](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/curriculum/src/main/kotlin/com/upcpocket/app/curriculum/CurriculumRepository.kt) · [iOS #6](https://github.com/UPC-Open-Dev/UPCPocket-iOS/pull/6) |
 | 校园卡 | Android `CardUi` 有余额、流水和微信充值入口。iOS 主线缺少相应的原生业务入口和会话归属校验。 [Android 校园卡](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/card/src/main/kotlin/com/upcpocket/app/card/CardUi.kt) · [iOS 功能对照](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/docs/android-reference.md) |
 | 石光与 e 站通 | Android `ShiguangService` 和 `ServicePortalService` 读取各自的活动、指南和受控个人数据。iOS 主线没有对应数据入口，个人业务还需要独立授权和归属校验。 [Android 石光](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/shiguang/src/main/kotlin/com/upcpocket/app/shiguang/ShiguangService.kt) · [Android e 站通](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/service-portal/src/main/kotlin/com/upcpocket/app/serviceportal/ServicePortalService.kt) · [iOS 功能对照](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/docs/android-reference.md) |
-| 图书馆座位 | Android 三馆各有本机协议入口。iOS 普通 App 交接官网，唐岛湾原生流程仅在单独的模拟器试点配置启用。iOS 发布目标缺少原生协议消费者。 [Android 座位入口](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/library/src/main/kotlin/com/upcpocket/app/library/LibraryUi.kt) · [iOS 馆区入口](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/iosApp/Sources/LibraryBranchesView.swift) |
+| 图书馆座位 | 历史 Android 版本提供三馆座位入口，iOS 普通 App 通过网页交接。 |
 | 待办、日程和专注 | Android 按独立截止、提醒和起止时间段处理事项，按会话开始时间与实际秒数统计专注。iOS 以单个可空安排时间归类事项，按完成时点的上海日累计计划分钟。计时与事务生命周期各用自己的模型。 [Android 待办排序](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/todo/src/main/kotlin/com/upcpocket/app/todo/data/TodoOrdering.kt) · [iOS 本机计划](https://github.com/UPC-Open-Dev/UPCPocket-iOS/blob/c10d0e6d01fed7ead5b486396264d06254a08d3b/iosApp/Sources/PlannerModel.swift) |
 
 两端已接入当前核对出的共同生产契约。构建验证覆盖 iOS x86_64 库切片，模拟器运行使用 arm64。真机运行、正式签名和真实校园登录、读写及网页可用性未在这些批次执行。

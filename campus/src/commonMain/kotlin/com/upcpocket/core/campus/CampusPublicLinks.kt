@@ -2,23 +2,48 @@ package com.upcpocket.core.campus
 
 object CampusPublicLinks {
     const val academicCalendar: String = "https://jwc.upc.edu.cn/603/list.htm"
-    const val academicSystem: String = "https://jwxt.upc.edu.cn/jsxsd/framework/xsMainV.htmlx"
-    const val academicScores: String = "https://app.upc.edu.cn/site/score/index"
+
+    /** 教务系统入口已于 2026-12-08 按安全要求闭源。 */
+    const val academicSystem: String = ""
+
+    /** 成绩查询入口已于 2026-12-08 按安全要求闭源。 */
+    const val academicScores: String = ""
+
     const val digitalCampus: String = "https://i.upc.edu.cn/"
     const val academicAffairs: String = "https://jwc.upc.edu.cn/"
     const val schoolDirectory: String = "https://www.upc.edu.cn/jxkydw.htm"
-    const val guzhenkouPower: String = "https://gzkdf.upc.edu.cn/acmswx/index.aspx"
-    const val weeklyTimetable: String = "https://app.upc.edu.cn/site/weekschedule/index"
-    const val freeClassrooms: String = "https://app.upc.edu.cn/freeclass/wap/default/all"
+
+    /** 古镇口电费入口已于 2026-12-08 按安全要求闭源。 */
+    const val guzhenkouPower: String = ""
+
+    /** 周课表入口已于 2026-12-08 按安全要求闭源。 */
+    const val weeklyTimetable: String = ""
+
+    /** 空闲教室入口已于 2026-12-08 按安全要求闭源。 */
+    const val freeClassrooms: String = ""
+
     const val zhidao: String = "https://passport.zhihuishu.com/login"
     const val weizhen: String = "https://upcwzedu.zhihuishu.com/"
     const val yuketang: String = "https://www.yuketang.cn/web"
     const val ketangpai: String = "https://www.ketangpai.com/"
-    const val cloudClassroom: String = "https://learn.upc.edu.cn/meol/index.do"
-    const val webVpnHelp: String = "https://appnic.upc.edu.cn/_s457/2026/0107/c25391a278495/page.psp"
-    const val tangdaowanPower: String = "http://dfcz.upc.edu.cn/ShiYou/Default.aspx"
-    const val tangdaowanLibrarySeats: String = "https://libspace.upc.edu.cn/libseat/"
-    const val guzhenkouEastLibrarySeats: String = "https://office.chaoxing.com/front/third/apps/seat/index?fidEnc=e32f8fbde51f9dba&mappId=4197453"
-    const val qiushiLibrarySeats: String = "https://office.chaoxing.com/front/third/apps/seatengine/index?fidEnc=e32f8fbde51f9dba&mappId=20853788&seatId=4258"
+
+    /** 云课堂入口已于 2026-12-08 按安全要求闭源。 */
+    const val cloudClassroom: String = ""
+
+    /** WebVPN 帮助入口已于 2026-12-08 按安全要求闭源。 */
+    const val webVpnHelp: String = ""
+
+    /** 唐岛湾电费入口已于 2026-12-08 按安全要求闭源。 */
+    const val tangdaowanPower: String = ""
+
+    /** 唐岛湾图书馆座位入口已于 2026-12-08 按安全要求闭源。 */
+    const val tangdaowanLibrarySeats: String = ""
+
+    /** 古镇口东馆座位入口及租户参数已于 2026-12-08 按安全要求闭源。 */
+    const val guzhenkouEastLibrarySeats: String = ""
+
+    /** 求实馆座位入口及租户参数已于 2026-12-08 按安全要求闭源。 */
+    const val qiushiLibrarySeats: String = ""
+
     const val openStreetMapCopyright: String = "https://www.openstreetmap.org/copyright"
 }

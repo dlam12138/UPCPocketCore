@@ -1,3 +1,26 @@
+> [!IMPORTANT]
+> ## 关于 UPCPocket 开源项目参赛、AGPL-3.0 协议合规及部分接口闭源的声明
+>
+> 我们注意到最近金山杯校园AI大赛正在举办，与此同时，我们在此严肃声明：
+>
+> 开源项目 UPCPocket（GitHub 仓库：[https://github.com/dlam12138/UPCPocket](https://github.com/dlam12138/UPCPocket)）的原开发团队已报名参加本次比赛，参赛方向涵盖 14（食堂个人饮食管理）、16（古镇口卓越楼智能导航）、17（校园百事通统一查询服务）等赛道。
+>
+> 近期我们注意到部分参赛队伍计划基于 UPCPocket 进行修改后提交参赛。本项目采用 **AGPL-3.0（GNU Affero General Public License v3.0）** 开源协议，为保障开源生态、校园数据安全及比赛公平性，现作如下声明：
+>
+> 1. **必须保留版权与署名**：任何基于 UPCPocket 修改或衍生的作品，必须在代码仓库、软件界面及参赛申报材料中明确标注原作者及原项目链接，严禁抹除原版权声明或将原项目核心功能申报为自研成果。
+> 2. **强制同协议开源**：AGPL-3.0 具有强传染性，所有二次开发后的衍生项目必须同样以 AGPL-3.0 协议公开全部源代码；即使仅通过网页、小程序或服务器端提供远程访问，同样触发完整开源义务。
+> 3. **禁止违规闭源参赛**：未履行上述署名及开源义务即直接提交参赛的行为，构成对 AGPL-3.0 协议的违约与侵权。
+> 4. **部分接口闭源说明**：接学校相关部门通知，因安全因素，原团队将对本项目中的部分接口进行闭源处理。请各相关开发者与参赛队伍注意接口及代码变更，遵守校园网络安全规定，切勿违规抓取、调用或传播未经授权的校内接口。
+>
+> 我们欢迎大家在遵守开源协议与校园安全规范的前提下进行技术交流。对于违反协议或存在抄袭、套壳行为的参赛作品，原团队将保留提交 Git 历史记录向比赛组委会申诉及追究相关责任的权利。
+>
+> **UPCPocket 开发团队**  
+> **2026年12月8日**
+
+当前公开源码仅保留公共接口骨架、公开引导及日期、距离和字符串匹配等通用计算工具。校内协议表单与解析、古镇口卓越楼房号解析和专有内部入口链接已闭源抽离。
+
+本项目采用 [`AGPL-3.0-only`](LICENSE) 许可。衍生作品须保留原作者署名和原项目链接，并以同一协议公开全部源码。 [UPCPocket](https://github.com/dlam12138/UPCPocket) · [UPCPocketCore](https://github.com/dlam12138/UPCPocketCore)
+
 # UPCPocketCore
 
 UPCPocket Android 和 iOS 共用的 Kotlin Multiplatform 业务核心。
@@ -30,7 +53,11 @@ implementation("io.github.dlam12138.upcpocket:schedule:0.4.0")
 implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 ```
 
-已发布的 0.1.0～0.4.0 工件继续按其原 MIT 许可分发，使用对应版本固定的 Maven 工件提交。当前源码的开发版坐标为 `io.github.dlam12138.upcpocket:<模块名>:0.4.1-dev.1`，尚非上述历史发布工件。本仓库当前源码采用 [AGPL-3.0-only](LICENSE)，并保留 [Android 上游 MIT 许可及版权声明](UPCPocket-Android-MIT.txt)。当前发布配置为每个 publication 附带 `license.txt` 和 `upstream-mit-license.txt`，JVM JAR 与 sources JAR 也包含两份许可；归档或分发 KLIB 时保留对应 POM、源码和两份许可附件。依赖解析还需要 Maven Central。
+已发布的 0.1.0～0.4.0 工件继续按其原 MIT 许可分发，使用对应版本固定的 Maven 工件提交。当前开发版坐标为 `io.github.dlam12138.upcpocket:<模块名>:0.4.1-dev.1`。
+
+当前源码仅保留公共骨架、公开引导和通用计算工具。校内协议表单与解析、卓越楼房号解析和专有内部入口链接已闭源抽离。当前源码采用 `AGPL-3.0-only` 许可并保留 Android 上游 MIT 许可及版权声明。衍生作品须保留原作者署名和原项目链接，并以同一协议公开全部源码。 [项目许可](LICENSE) · [Android 上游 MIT 许可及版权声明](UPCPocket-Android-MIT.txt) · [UPCPocket](https://github.com/dlam12138/UPCPocket) · [UPCPocketCore](https://github.com/dlam12138/UPCPocketCore)
+
+当前发布配置为每个 publication 附带 `license.txt` 和 `upstream-mit-license.txt`，JVM JAR 与 sources JAR 也包含两份许可。归档或分发 KLIB 时保留对应 POM、源码和两份许可附件。依赖解析还需要 Maven Central。
 
 ### 来源、复现与回退
 
@@ -48,23 +75,21 @@ implementation("io.github.dlam12138.upcpocket:campus:0.4.0")
 
 `com.upcpocket.core.campus.CampusPlaceNames.searchKey` 小写化后移除 Kotlin 空白和 `·()（）-`，不做 NFKC。`CampusDistance.meters` 接收调用方按原顺序计算的经纬度差和经度比例，`scaleBeforeHypot` 分别选择先乘每度 111195.0 米再求 hypot，或先求 hypot 再乘 111195.0；角度和比例的计算仍由调用方负责。
 
-`FloorPlanRoomNumbers.matchOffsets` 接收端侧已完成兼容规范化、大写及空白处理的字符串，按 ASCII 边界识别 A/B 加三位 ASCII 数字，返回按序保留重复项的 UTF-16 起始偏移，每项长度为四个 UTF-16 单元。Swift 用原有的 `NSRange` 到 `Range` 转换来截取房号。排序、结果选择、路线和 UI 均留在各端。
+`FloorPlanRoomNumbers.matchOffsets` 保留公开签名。当前开发版调用时抛出 `UnsupportedOperationException`，提示古镇口卓越楼房号解析已闭源。
 
-纯规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 房号源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/floorplan/src/main/kotlin/com/upcpocket/app/floorplan/FloorPlanSearch.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
+地点名和距离规则依据 Android 的 MIT 实现。测试使用合成输入。App 各自分发地图 ODbL 数据、楼层资料及其署名。 [Android 地图源码](https://github.com/dlam12138/UPCPocket/blob/2c4977e1de63b4e07670379f690026cdfe76db7e/feature/campusmap/src/main/kotlin/com/upcpocket/app/campusmap/CampusMapData.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt) · [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright)
 
 ## 通讯录与公开指引（0.4.0）
 
 `com.upcpocket.core.campus.DirectorySearch.allTermsMatch(terms, fields)` 对已由调用方处理的词与字段做大小写敏感的字面子串比较。每个词须完整命中至少一个字段，空词列表返回 true。规范化、校区过滤、排序及空查询行为由各端处理。
 
-`SportsVenueGuides` 提供五个固定场馆指引字符串，`CampusPublicLinks` 提供二十个固定公开网页地址，均为 `const val String`。各 App 负责打开网页、登录和交互。使用三个模块时将 Maven 仓库固定到 0.4.0 发布记录中的同一工件提交。
+`SportsVenueGuides` 提供五个固定场馆指引字符串。`CampusPublicLinks` 保留全部 `const val String` 常量，当前开发版保留九个公开门户和通用平台地址，已闭源的十一项入口常量均为空字符串。各 App 负责打开网页、登录和交互。使用三个模块时将 Maven 仓库固定到对应版本的同一工件提交。
 
 实现依据 Android MIT 源码及其中记录的公开指引，iOS 用于核对现有契约。 [Android 通讯录搜索](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/feature/directory/src/main/kotlin/com/upcpocket/app/directory/DirectoryData.kt) · [Android 场馆指引](https://github.com/dlam12138/UPCPocket/blob/9746851d3cb5828d5907626a0fcd078a0fecfd17/app/src/main/java/com/upcpocket/app/ui/official/GymReservationHandoff.kt) · [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt)
 
 ## 空闲教室协议
 
-`classroom` 提取空闲教室的表单字段及成功响应 `d` 的解析。HTTP、包络、日期、缓存、过滤和 UI 留在调用方。`all` 是目录，`js` 是所选各节均空闲的交集。调用方先验证和规范化日期，iOS 还须 trim 楼名并拒绝控制字符。表单编码由调用方负责。格式错误抛出不含原响应的 `ClassroomProtocolException`。
-
-实现基于 MIT 许可的 [UPCPocket Android 空闲教室协议](https://github.com/dlam12138/UPCPocket/blob/b588cd8db28bd799d8041fc588c51d67224e3a19/feature/classroom/src/main/kotlin/com/upcpocket/app/data/classroom/FreeClassroomRepository.kt)，固定基线 commit `b588cd8db28bd799d8041fc588c51d67224e3a19`；完整原许可证和版权声明见 [Android 上游 MIT 许可](UPCPocket-Android-MIT.txt)。iOS 兼容语义依据其现有契约推导。`ANDROID` 保留全局码匹配和文本原值，`IOS` 校验码所属楼并规范化文本。
+`classroom` 保留空闲教室公开数据类型和方法签名。当前开发版调用 `ClassroomProtocol.formFields` 或 `ClassroomProtocol.parseData` 时抛出 `ClassroomProtocolException`，提示校内协议实现已闭源。
 
 ### 历史 PoC：空闲教室候选（仅对应旧提交 250cd154d0165076be02ee3c08c72a2e3e111205）
 
@@ -96,13 +121,13 @@ exclusiveContent {
 implementation("io.github.dlam12138.upcpocket:classroom:0.1.0-local.1")
 ```
 
-在 iOS KMP 宿主 `shared/build.gradle.kts` 的 `commonMain.dependencies` 中加入相同的 `implementation`。JSON 类型通过 API 依赖暴露。适配器分别选择 `ANDROID` 或 `IOS`，并保持原有网络和包络处理：Android 的 `e` 非零或不可解析沿用原 `IOException` 分支；iOS 的 `schoolData(authenticated = false)` 对缺失或非法 `e` 映射 `PROTOCOL`、非零 `e` 映射 `UPSTREAM`。Core 的格式异常应映射为各端原格式错误。
+在 iOS KMP 宿主 `shared/build.gradle.kts` 的 `commonMain.dependencies` 中加入相同的 `implementation`。JSON 类型通过 API 依赖暴露。历史适配器分别选择 `ANDROID` 或 `IOS`，保留各端的网络与错误处理。
 
 撤回接入时恢复原协议适配器并移除 `classroom` 依赖。若其他 Core 模块还使用该候选仓，保留 settings 中的仓库声明，否则可一并移除。然后重新运行各端协议测试。正式版本的 Maven 地址见[版本与分发](#版本与分发)。
 
 ## 课表节次协议
 
-`com.upcpocket.core.schedule.TimetablePeriods.consecutiveRanges` 接受单条课程 `lessArr` 解析后的 `List<Int>`。合法输入至少有一项，每项在 `1..14` 内。函数将节次去重、升序排列并合并相邻值，返回 `List<IntRange>`，区间两端均包含。比如 `[6, 3, 2, 2]` 得到 `[2..3, 6..6]`。空列表或任一节次越界时返回 `null`。调用方仍可使用原列表的顺序和重复值。
+`com.upcpocket.core.schedule.TimetablePeriods.consecutiveRanges` 接受单条课程的节次列表 `List<Int>`。合法输入至少有一项，每项在 `1..14` 内。函数将节次去重、升序排列并合并相邻值，返回 `List<IntRange>`，区间两端均包含。比如 `[6, 3, 2, 2]` 得到 `[2..3, 6..6]`。空列表或任一节次越界时返回 `null`。调用方仍可使用原列表的顺序和重复值。
 
 Android 在 `TimetableProtocol.parseWeek` 中将无效数组及非整数映射到 `WEEK_PARSE_LESS_ARR`，将越界节次映射到 `WEEK_PARSE_PERIOD_RANGE`。区间长度之和和首段起节用于原有的重复、节次键和冗余字段诊断。iOS 在 `TimetableProtocol.readMeeting` 将无效节次映射到 `PocketError.PROTOCOL`，段起节用于生成现有课程 ID。两端各自保存 `sourcePeriods` 并构造课程模型。日期解析、教学周标签分词、校方 HTTP/CAS、缓存、存储和 UI 归属各 App。例如带空格的 `1 - 5周` 由 iOS 接受，Android 依本端规则判为无效。
 
