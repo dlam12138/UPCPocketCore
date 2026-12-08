@@ -1,0 +1,276 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "classroom",
+    "version": "0.4.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-metadata-0.4.1.jar",
+          "url": "classroom-0.4.1.jar",
+          "size": 15998,
+          "sha512": "fab1a8b55c32d75faaafb4b2a05580e669f63f04bdb62dc2cca087cc3216af488e772599844caec9263aff759a32adcc6a7333913b70b5cb82a7b36c8f9db7bc",
+          "sha256": "62757f0d50e3204f29d28522a15196420f3bd2a8e965186591fe3eb50c82fcb2",
+          "sha1": "4d6d1dddf2b519b6f918c88d6b68d6c1e7863c15",
+          "md5": "575c44ff2b974be198e4b4eadf14b3e1"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "classroom-kotlin-0.4.1-sources.jar",
+          "url": "classroom-0.4.1-sources.jar",
+          "size": 14438,
+          "sha512": "aa1be10b32bc369d7c2f7f9618b820eb815da1ff09be57d9536f15054cb8b8ca1ebe5a3e07cfe09252fde6634d9077a1fcab6f6a82a1d2543de3196bec1b9622",
+          "sha256": "df43aa04f7edf02dd6c13f58820ad4d3decf924b37088c9470679ad2cae7fe59",
+          "sha1": "f1ddb725eabfa554c11a486a6efff8111f1e6867",
+          "md5": "096a47f60c8974a13afcec4157df53fb"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iosarm64/0.4.1/classroom-iosarm64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iosarm64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iosarm64/0.4.1/classroom-iosarm64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iosarm64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iosarm64/0.4.1/classroom-iosarm64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iosarm64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iossimulatorarm64/0.4.1/classroom-iossimulatorarm64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iossimulatorarm64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iossimulatorarm64/0.4.1/classroom-iossimulatorarm64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iossimulatorarm64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iossimulatorarm64/0.4.1/classroom-iossimulatorarm64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iossimulatorarm64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iosx64/0.4.1/classroom-iosx64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iosx64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosX64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iosx64/0.4.1/classroom-iosx64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iosx64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../classroom-iosx64/0.4.1/classroom-iosx64-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-iosx64",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../classroom-jvm/0.4.1/classroom-jvm-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-jvm",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../classroom-jvm/0.4.1/classroom-jvm-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-jvm",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../classroom-jvm/0.4.1/classroom-jvm-0.4.1.module",
+        "group": "io.github.dlam12138.upcpocket",
+        "module": "classroom-jvm",
+        "version": "0.4.1"
+      }
+    }
+  ]
+}

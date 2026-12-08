@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../schedule/0.4.1/schedule-0.4.1.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "schedule",
+    "version": "0.4.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-iosArm64Main-0.4.1.klib",
+          "url": "schedule-iosarm64-0.4.1.klib",
+          "size": 16409,
+          "sha512": "37b308014834f8207b0b742a7a0175572eed31c2a6939a625f169a5d00107695665ccec5abdefa5cd2bc47363e8993d91940beff6eb72beda7a4ac489ed317ec",
+          "sha256": "1cc542274d8e2b98081c1d489f36ca885e535b15d2efd0f954503f793f996cf4",
+          "sha1": "c300476fcdec6ed15f13bd532dd2327e9d6a615f",
+          "md5": "2745a3f8dee9fa25a2c2f4a81a98b74e"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "schedule-iosarm64-0.4.1-sources.jar",
+          "url": "schedule-iosarm64-0.4.1-sources.jar",
+          "size": 15878,
+          "sha512": "cd44f8b24d1e7d5317410c615810114c8c00c50422ca27cb414ff2d0790113a2b2eac5c4b160947d8c4c8ff633365565e074203ff86629b9b3cec73054e0776c",
+          "sha256": "5e37ffb1550f8ddfb7a953fea85d3da36af070c6b1d1b2ce1211f28352384351",
+          "sha1": "10165a0f4f7b30255d3ee7303d71cba6eea06c92",
+          "md5": "70cf6ab8f90694ee2d4b43a72c5003c8"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "schedule-iosarm64-0.4.1-metadata.jar",
+          "url": "schedule-iosarm64-0.4.1-metadata.jar",
+          "size": 12900,
+          "sha512": "245a8bd3c0d57deee5a07fb19c7fea75f8614a03bc863d61db20cc859c24f540b593335df9518804187ad4cc407ad0933dff5842526586594e01a805d7300aaa",
+          "sha256": "aa0fdc4482519a0736325b18775cc177ada27973e81e46b2f0c3347324357db2",
+          "sha1": "52348bcf56e259e8f0097a4a605d7f83072dac6e",
+          "md5": "cd2c60b33aca64c4558841fa2a3fa455"
+        }
+      ]
+    }
+  ]
+}

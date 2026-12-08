@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../campus/0.4.1/campus-0.4.1.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "campus",
+    "version": "0.4.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "campus-iosArm64Main-0.4.1.klib",
+          "url": "campus-iosarm64-0.4.1.klib",
+          "size": 13361,
+          "sha512": "79eb588b3a500e4c511300f4e1cc081b75035a61eedff1b7663cff2b7d6d329a98de1bedc93c620cc784f463e239830a21d5e28b8d197bd58989a2ae9e3619e9",
+          "sha256": "599d0be14d9ccf7a03e3c2b4504dcd0e46e8fbe838f09250d5d1f547fb89fa49",
+          "sha1": "dd53b093892c960321cbe06107ecfb47ea22a361",
+          "md5": "193cf3155efc8b61d2a5cd2f03b756c5"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "campus-iosarm64-0.4.1-sources.jar",
+          "url": "campus-iosarm64-0.4.1-sources.jar",
+          "size": 16387,
+          "sha512": "21708c159828cb6e702d347c284cd0c90557d31c766783346085ba3d6c0bd9b9052524b5b9884ff5c0f39dc7a9d330070c7af041cc573ac526ce275b59e74005",
+          "sha256": "f06ea4781829b8d93b176efcdffcadb8401430f8a23f549c90bca32d099c782d",
+          "sha1": "6cad096dcbcf026a85b541f2765f12bdd79e2af6",
+          "md5": "fc70da0a497b90e04817c2ce0190c52c"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "campus-iosarm64-0.4.1-metadata.jar",
+          "url": "campus-iosarm64-0.4.1-metadata.jar",
+          "size": 12900,
+          "sha512": "21d0aec1abe951f4e414c862d71b7030eaf9b44f576dc5d6ab5fde276f4b3edcc2c428911e5f09a375997af12c1584d68e1535931f4fb470b9fbb37331511845",
+          "sha256": "e593c8d243414b420af9d91c87426d44e69bd8c44fee3541f8623ab0a470c4fa",
+          "sha1": "dad6db05b51132df7dbef788adaea1bb157430bd",
+          "md5": "9c8a36bdaf3e61c701dcc617e73d01ce"
+        }
+      ]
+    }
+  ]
+}

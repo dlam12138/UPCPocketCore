@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../classroom/0.4.1/classroom-0.4.1.module",
+    "group": "io.github.dlam12138.upcpocket",
+    "module": "classroom",
+    "version": "0.4.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-jvm-0.4.1.jar",
+          "url": "classroom-jvm-0.4.1.jar",
+          "size": 24004,
+          "sha512": "b5cebb282b42fce58ac663526721e1766b6edf70dbe7b12ffdb4d0970541291f9350546fe96fbe16afd3b6f11d621e3bc4933a5642fbaf278ebbefd6c1bb955c",
+          "sha256": "abe8db72715b780f22f421fdc2abb9a465bba3ebe9c20a2e62517f82e33515b7",
+          "sha1": "22f19d87c486e0213b80a02c50509e24f36bb3f1",
+          "md5": "e421cfef94b7d059c303065e7f9fdeca"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "classroom-jvm-0.4.1.jar",
+          "url": "classroom-jvm-0.4.1.jar",
+          "size": 24004,
+          "sha512": "b5cebb282b42fce58ac663526721e1766b6edf70dbe7b12ffdb4d0970541291f9350546fe96fbe16afd3b6f11d621e3bc4933a5642fbaf278ebbefd6c1bb955c",
+          "sha256": "abe8db72715b780f22f421fdc2abb9a465bba3ebe9c20a2e62517f82e33515b7",
+          "sha1": "22f19d87c486e0213b80a02c50509e24f36bb3f1",
+          "md5": "e421cfef94b7d059c303065e7f9fdeca"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "classroom-jvm-0.4.1-sources.jar",
+          "url": "classroom-jvm-0.4.1-sources.jar",
+          "size": 14438,
+          "sha512": "aa1be10b32bc369d7c2f7f9618b820eb815da1ff09be57d9536f15054cb8b8ca1ebe5a3e07cfe09252fde6634d9077a1fcab6f6a82a1d2543de3196bec1b9622",
+          "sha256": "df43aa04f7edf02dd6c13f58820ad4d3decf924b37088c9470679ad2cae7fe59",
+          "sha1": "f1ddb725eabfa554c11a486a6efff8111f1e6867",
+          "md5": "096a47f60c8974a13afcec4157df53fb"
+        }
+      ]
+    }
+  ]
+}
